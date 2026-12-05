@@ -5,222 +5,294 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Yafa Rakhi — Portfolio</title>
 <meta name="description" content="Yafa Rakhi — architecture student and architectural visualizer at Diponegoro University. Founder of YF Studio.">
+<link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-/* VOICE: calm, exact, gallery-quiet — an architecture student's own sheet set.
-   IDEA: the page is the grey YF Studio portfolio folder from the PDF cover, opened.
-   PICTURE: the Maison de la Vie dusk render held inside a folder with a labelled tab.
-   COLOUR and TYPE: white paper, graphite ink, folder grey, one site-orange accent; Inter Tight + Inter like the PDF's grotesk.
-   LAYOUT: poster-size name over the folder; a filterable sheet of projects; about, record, contact; a drawing title block as footer. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#151515,#ececec);--mute:light-dark(#6b6b6b,#a3a3a3);--fold:light-dark(#d4d4d2,#2a2a29);--line:light-dark(#e3e3e1,#2e2e2e);--card:light-dark(#f4f4f3,#1b1b1b);--acc:light-dark(#d9480f,#ff7a3d)}
+/* VOICE: quiet studio confidence; motion that feels engineered, never noisy.
+   IDEA: the grey YF Studio portfolio folder from the PDF cover, with the pixel logo as the studio's mark.
+   PICTURE: a rotating ring of glass folders, one per project, right under the name.
+   COLOUR and TYPE: warm paper grey, graphite ink, render colours seen through iOS-style liquid glass; Inter Tight + Inter.
+   LAYOUT: floating glass nav; name, then the folder ring; project grid; a 3D viewer folder; glass figures over a pixel mosaic; about, record, pixel-logo contact. */
+:root{color-scheme:light dark;--bg:light-dark(#f2f2ef,#0d0d0d);--ink:light-dark(#121212,#efefec);--mute:light-dark(#6b6b68,#9e9e9a);--line:light-dark(rgba(0,0,0,.09),rgba(255,255,255,.1));--card:light-dark(#e6e6e2,#181818);--acc:light-dark(#2457f5,#6f96ff);--fold:light-dark(#d5d5d2,#262626);--gl:light-dark(rgba(255,255,255,.44),rgba(38,38,38,.46));--gbr:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.14));--ghi:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.22))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:500;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.02em}
-h2{font-size:clamp(32px,4.4vw,52px)}h3{font-size:20px;letter-spacing:-.01em}
-a{color:inherit;text-underline-offset:3px}a:hover{color:var(--acc)}
-img{display:block;max-width:100%}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--ink);background:none;color:var(--ink);font:500 15px Inter,sans-serif;text-decoration:none;cursor:pointer}
-.btn.solid{background:var(--ink);color:var(--bg)}.btn:hover{border-color:var(--acc);color:var(--acc)}.btn.solid:hover{background:var(--acc);color:#fff}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:500;line-height:1.02;margin:0;letter-spacing:-.03em;text-wrap:balance}h2{font-size:clamp(38px,5.6vw,76px)}h3{font-size:20px;letter-spacing:-.01em}
+a{color:inherit;text-underline-offset:3px}img{display:block;max-width:100%;height:auto}.mute{color:var(--mute)}
+.band{padding:clamp(64px,9vw,128px) max(5vw,16px)}.wrap{max-width:1280px;margin:0 auto}
+.glass{position:relative;isolation:isolate;background:var(--gl);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border-radius:var(--rad,999px);box-shadow:inset 0 1px 0 var(--ghi),inset 0 0 0 1px var(--gbr),0 14px 34px -14px rgba(0,0,0,.3)}
+.glass::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;padding:1.3px;background:linear-gradient(140deg,rgba(255,255,255,.95),rgba(255,255,255,0) 34%,rgba(255,255,255,0) 66%,rgba(255,255,255,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border:0;border-radius:999px;color:var(--ink);font:500 15px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:transform .35s cubic-bezier(.2,.7,.2,1)}.btn:hover{transform:translateY(-2px) scale(1.02)}.btn.ink{background:var(--ink);color:var(--bg)}
+.logo{display:inline-block;background:currentColor;-webkit-mask:url(img/logo-black.png) center/contain no-repeat;mask:url(img/logo-black.png) center/contain no-repeat}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.lead{color:var(--mute);max-width:62ch;margin:14px 0 0}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+html.js .rv{opacity:0;filter:blur(12px);transform:translateY(22px);transition:opacity 1s,filter 1s,transform 1s cubic-bezier(.2,.7,.2,1)}html.js .rv.in{opacity:1;filter:none;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html.js .rv,html.js .ch{opacity:1;filter:none;transform:none}}
 </style>
 </head>
 <body>
 
 <style>
-.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);max-width:calc(1240px + 10vw)}
-.mark{display:flex;align-items:center;gap:10px;font:600 17px "Inter Tight",sans-serif;text-decoration:none}
-.mark i{width:24px;height:20px;background:var(--fold);border:0;clip-path:polygon(0 0,40% 0,52% 22%,100% 22%,100% 100%,0 100%)}
-.nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0;font-size:15px}.nav ul a{text-decoration:none}
-@media(max-width:900px){.nav{position:static}}@media(max-width:560px){.nav ul li:not(:last-child){display:none}}
+#ld{position:fixed;inset:0;z-index:100;background:var(--bg);animation:ldx 0s 3.5s forwards}#ld canvas{width:100%;height:100%;display:block}
+html:not(.js) #ld{display:none}@keyframes ldx{to{visibility:hidden}}
+.nav{position:fixed;top:14px;left:0;right:0;z-index:50;display:flex;justify-content:center;padding:0 12px;pointer-events:none}
+.nav .glass{pointer-events:auto;display:flex;align-items:center;gap:4px;padding:6px;max-width:100%}
+.nav .home{display:flex;align-items:center;padding:0 14px;height:44px;color:var(--ink)}.nav .home .logo{width:52px;height:25px}
+.nav a.l{display:flex;align-items:center;height:44px;padding:0 15px;border-radius:999px;font-size:15px;text-decoration:none;transition:background .3s}.nav a.l:hover{background:rgba(127,127,127,.16)}
+.nav .btn{min-height:44px;padding:0 20px}
+@media(max-width:620px){.nav a.l{display:none}}
 </style>
-<header class="nav"><div class="wrap">
-  <a class="mark" href="#top"><i aria-hidden="true"></i>YF Studio</a>
-  <ul><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#record">Experience</a></li><li><a href="#contact">Contact</a></li></ul>
-</div></header>
+<div id="ld" aria-hidden="true"><canvas id="ldc"></canvas></div>
+<header class="nav"><nav class="glass" aria-label="Main">
+  <a class="home" href="#top" aria-label="YF Studio, back to top"><span class="logo" aria-hidden="true"></span></a>
+  <a class="l" href="#work">Work</a><a class="l" href="#three">3D</a><a class="l" href="#about">About</a><a class="l" href="#record">Experience</a>
+  <a class="btn ink" href="#contact">Contact</a>
+</nav></header>
 
 <style>
-.hero{padding-bottom:clamp(20px,3vw,40px)}
-.hero .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
-.hero h1{font-size:clamp(64px,12vw,168px);line-height:.9;letter-spacing:-.045em}
-.hero .role{font:500 clamp(19px,1.8vw,23px)/1.35 "Inter Tight",sans-serif;margin:0}
-.hero .lead{margin-top:10px}.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.folder{position:relative;margin:clamp(56px,6vw,76px) 0 0;background:var(--fold);border-radius:0 22px 22px 22px;padding:clamp(8px,1.3vw,16px)}
-.folder .tab{position:absolute;left:0;bottom:calc(100% - 1px);height:38px;display:flex;align-items:center;gap:10px;padding:0 6px 0 18px;background:var(--fold);border-radius:14px 0 0 0;font-size:14px;color:var(--ink)}
-.folder .tab::after{content:"";position:absolute;left:100%;top:0;width:46px;height:100%;background:var(--fold);clip-path:path("M0 0 C14 0 18 2 26 14 C32 24 36 38 46 38 L0 38 Z")}
-.folder img{width:100%;height:auto;aspect-ratio:2.27;object-fit:cover;border-radius:12px;animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
-.folder figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding:10px 4px 0;font-size:13px;color:var(--mute)}
-@keyframes rise{from{clip-path:inset(100% 0 0 0 round 12px)}to{clip-path:inset(0 0 0 0 round 12px)}}
-@media(max-width:760px){.hero .top{grid-template-columns:1fr}.folder img{aspect-ratio:4/3}}@media(max-width:520px){.folder .lg{display:none}}
+.hero{padding:118px max(5vw,16px) 0;overflow-x:clip}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{font-size:clamp(68px,12.4vw,184px);line-height:.86;letter-spacing:-.05em;margin-left:-.04em}
+.ch{display:inline-block}html.js .ch{opacity:0;filter:blur(14px);transform:translateY(.14em)}html.js body.go .ch{animation:chin 1.1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--d) * 55ms)}@keyframes chin{to{opacity:1;filter:none;transform:none}}@media (prefers-reduced-motion:reduce){html.js .ch{opacity:1;filter:none;transform:none}}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;font-size:14px;margin:0 0 18px}.chip i{width:8px;height:8px;background:var(--acc);border-radius:2px;animation:blink 1.6s steps(2) infinite}@keyframes blink{50%{opacity:.25}}
+.hero .role{max-width:36ch;margin:0;font:500 clamp(18px,1.6vw,22px)/1.38 "Inter Tight",sans-serif}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media(max-width:760px){.hero .top{grid-template-columns:1fr}}
 </style>
-<section class="band hero" id="top"><div class="wrap">
+<section class="hero" id="top"><div class="wrap">
   <div class="top">
-    <h1>Yafa Rakhi</h1>
+    <h1 id="hn">Yafa<br>Rakhi</h1>
     <div>
-      <p class="role">Architecture student and architectural visualizer</p>
-      <p class="lead">Diponegoro University, Semarang. Currently an Architect Intern at PT Chatur Mahakarya Abadina, Jakarta, turning Revit models into D5 Render visualizations.</p>
-      <div class="cta"><a class="btn solid" href="#work">See projects</a><a class="btn" href="https://drive.google.com/file/d/1-t7069gAiJEWWxXdjErzJR6-CWni_-AL/view">Portfolio PDF</a></div>
+      <p class="chip glass rv"><i aria-hidden="true"></i>Architect Intern at PT Chatur Mahakarya Abadina, Jakarta</p>
+      <p class="role rv">Architecture student and architectural visualizer at Diponegoro University. Founder of YF Studio.</p>
+      <div class="cta rv"><a class="btn ink" href="#work">See projects</a><a class="btn glass" href="https://drive.google.com/file/d/1-t7069gAiJEWWxXdjErzJR6-CWni_-AL/view">Portfolio PDF</a></div>
     </div>
   </div>
-  <figure class="folder">
-    <span class="tab">YF Studio<span class="lg">&nbsp;— Architecture portfolio</span>&nbsp;2023–2026</span>
-    <img src="img/maison.jpg" alt="Dusk render of Maison de la Vie and Arah Coffee: a two-storey house with timber fins beside a lit corner café under palm trees" width="1056" height="465">
-    <figcaption><span>Maison de la Vie &amp; Arah Coffee, Gajahmungkur, Semarang</span><span>Studio III, semester 4</span></figcaption>
-  </figure>
 </div></section>
 
 <style>
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.facts div{padding:22px 20px 24px 0}.facts div+div{padding-left:20px;border-left:1px solid var(--line)}
-.facts b{display:block;font:500 clamp(30px,3.4vw,44px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;margin-bottom:8px}
-.facts span{font-size:14px;color:var(--mute);display:block;max-width:26ch}
-@media(max-width:820px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(3){border-left:0;padding-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}}
+.rhead{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px 40px}.rhead p{max-width:40ch;margin:0}
+.stage{--pw:clamp(280px,58vw,840px);position:relative;isolation:isolate;height:calc(var(--pw) * 1.02);perspective:calc(var(--pw) * 2.4);display:grid;place-items:center;margin-top:clamp(8px,2vw,24px);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.stage:active{cursor:grabbing}
+.stage::before{content:"";position:absolute;inset:6% 8%;z-index:-1;pointer-events:none;background:radial-gradient(40% 55% at 30% 45%,light-dark(rgba(214,140,80,.45),rgba(214,140,80,.3)),transparent 70%),radial-gradient(38% 50% at 72% 55%,light-dark(rgba(84,120,220,.35),rgba(84,120,220,.28)),transparent 70%),radial-gradient(30% 40% at 52% 30%,light-dark(rgba(120,170,120,.3),rgba(120,170,120,.18)),transparent 70%);filter:blur(30px)}
+.ring{--rz:calc(var(--pw) * 1.3);position:relative;width:var(--pw);aspect-ratio:16/11.5;transform-style:preserve-3d;transform:translateZ(calc(var(--rz) * -1)) rotateX(-5deg)}
+.ring button{position:absolute;inset:0;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;transform:rotateY(calc(var(--i) * 360deg / var(--n))) translateZ(var(--rz))}
+.ring button:focus{outline:none}
+.sh{position:absolute;left:6%;right:6%;top:18%;bottom:-3%;z-index:-1;border-radius:40px;background:rgba(0,0,0,.32);filter:blur(22px);pointer-events:none}
+.fg{position:absolute;inset:0;background:var(--gl);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);clip-path:inset(0 round 18px)}
+.rim{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.rim path{fill:none;stroke:url(#rimg);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.ring button:focus-visible .rim path{stroke:var(--acc)}
+.fg .lab{position:absolute;left:0;top:0;height:var(--th,12%);max-width:var(--tw,none);display:flex;align-items:center;gap:calc(var(--th,40px) * .2);padding:0 0 0 calc(var(--th,40px) * .4);font:500 max(13px,calc(var(--th,40px) * .32))/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fg .lab i{flex:none;width:max(7px,calc(var(--th,40px) * .15));aspect-ratio:1;border-radius:50%;background:var(--acc)}
+.fg .im{position:absolute;left:var(--pd,2.2%);right:var(--pd,2.2%);bottom:var(--pd,2.2%);top:calc(var(--th,12%) + var(--pd,2.2%));overflow:hidden;border-radius:var(--ir,12px)}
+.fg .im img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.now{--rad:20px;position:relative;z-index:3;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px;width:max-content;max-width:92vw;margin:6px auto 0;padding:12px 22px;font-size:15px}.now b{font-weight:500}.now span{color:var(--mute)}
 </style>
-<section class="band" style="padding-top:0"><div class="wrap facts">
-  <div><b>Top 15</b><span>UNNES ETALASE International Architecture Competition, 2026</span></div>
-  <div><b>Top 10</b><span>Mendadak Sayembara render competition by Brickyplan</span></div>
-  <div><b>4.00</b><span>GPA in semesters 3 and 4</span></div>
-  <div><b>2017</b><span>Designing since: graphic, motion and video before architecture</span></div>
-</div></section>
+<section class="band" id="work" style="padding-top:clamp(56px,7vw,96px);padding-bottom:32px;overflow-x:clip"><div class="wrap">
+  <div class="rhead"><h2 class="rv">Selected work</h2><p class="mute rv">Eight projects from 2023 to 2026: studio, competition and client work. Drag the ring, or tap a project to open it.</p></div>
+</div>
+  <div class="stage" id="stage"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rimg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#fff" stop-opacity=".12"/><stop offset=".7" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></linearGradient></defs></svg><div class="ring" id="ring"></div></div>
+  <p class="now glass" id="now" aria-live="polite"></p>
+</section>
 
 <style>
-.head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px 32px;margin-bottom:28px}
-.filters{display:flex;flex-wrap:wrap;gap:8px}
-.filters button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
-.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px;align-items:start}
-.card{all:unset;cursor:pointer;display:block}.card:focus-visible{outline:2px solid var(--acc);outline-offset:6px;border-radius:10px}
-.card .ph{overflow:hidden;border-radius:10px;background:var(--card)}
-.card img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.card:hover img{transform:scale(1.035)}.card h3{margin:14px 0 4px}.card:hover h3{color:var(--acc)}
-.card p{margin:0;font-size:14px;color:var(--mute)}
-.empty{color:var(--mute)}
-@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.ghead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:28px;padding-top:28px;border-top:1px solid var(--line)}
+.filters{--rad:999px;display:flex;flex-wrap:wrap;gap:4px;padding:5px}
+.filters button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 24px;align-items:start}
+.card{all:unset;display:block;cursor:pointer}.card:focus-visible{outline:2px solid var(--acc);outline-offset:6px;border-radius:14px}
+.card .ph{position:relative;overflow:hidden;border-radius:14px;background:var(--card)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}.card:first-child{grid-column:1/-1}.card:first-child img{aspect-ratio:21/9}
+.card:hover img{transform:scale(1.04)}
+
+.opn{position:absolute;right:14px;bottom:14px;padding:10px 16px;font-size:14px;color:var(--ink);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}.card:hover .opn,.card:focus-visible .opn{opacity:1;transform:none}
+.meta{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 18px;padding-top:14px}.meta h3{font-size:clamp(20px,1.8vw,24px)}.meta span{font-size:14px;color:var(--mute)}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.card:first-child img{aspect-ratio:4/3}}
 </style>
-<section class="band" id="work"><div class="wrap">
-  <div class="head">
-    <div><h2>Selected work</h2><p class="lead">Studio projects, competitions and client work. Open a project for its brief and drawings.</p></div>
-    <div class="filters" role="group" aria-label="Filter projects" id="filters"></div>
-  </div>
+<section class="band" style="padding-top:24px"><div class="wrap">
+  <div class="ghead"><h3>All projects</h3><div class="filters glass" role="group" aria-label="Filter projects" id="filters"></div></div>
   <div class="grid" id="grid"></div>
 </div></section>
 
 <style>
-dialog{width:min(1080px,94vw);max-height:92vh;padding:0;border:0;border-radius:18px;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
-dialog::backdrop{background:rgba(10,10,10,.6)}
-.dl{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
-.dl .pics{display:grid;gap:8px;padding:8px;background:var(--fold);align-content:start}.dl .pics img{width:100%;border-radius:10px}
-.dl .txt{padding:28px 28px 24px;display:flex;flex-direction:column;gap:16px}
-.dl .kind{color:var(--mute);font-size:14px;margin:6px 0 0}.dl p{margin:0}
-.specs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:0;font-size:14px;border-top:1px solid var(--line);padding-top:14px}
-.specs dt{color:var(--mute)}.specs dd{margin:0}
-.dbar{display:flex;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
-.x{position:sticky;top:10px;float:right;margin:10px 10px 0 0;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.2)}
-@media(max-width:760px){.dl{grid-template-columns:1fr}.dl .txt{padding:22px 18px}}
+.v3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:clamp(20px,3vw,40px);align-items:start;margin-top:clamp(28px,4vw,48px)}
+.vf{position:relative;aspect-ratio:16/10.5}
+.vf .im{background:radial-gradient(120% 90% at 50% 30%,light-dark(#fbfbf9,#2b2b2b),light-dark(#dcdcd7,#121212))}
+.vf model-viewer[hidden]{display:none}.vf model-viewer{width:100%;height:100%;display:block;--poster-color:transparent;--progress-bar-height:0px;background:transparent}
+.vbar{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:2px;padding:5px;z-index:3}
+.vbar button{width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer;transition:background .25s}
+.vbar button:hover{background:rgba(127,127,127,.18)}.vbar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.vbar svg{width:19px;height:19px}
+.vbar [hidden]{display:none}
+.vhint{position:absolute;right:14px;top:14px;z-index:3;padding:8px 14px;font-size:13px;transition:opacity .6s}.vhint.off{opacity:0;pointer-events:none}
+.vprog{position:absolute;left:0;right:0;top:0;height:3px;z-index:4;background:var(--acc);transform-origin:left;transform:scaleX(0);transition:transform .2s}.vprog[hidden]{display:none}
+.soon{position:absolute;inset:0;z-index:2;display:grid;place-items:center}.soon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.soon p{position:relative;--rad:18px;margin:0;padding:16px 22px;text-align:center;font-size:15px;max-width:80%}.soon b{display:block;font:500 19px "Inter Tight",sans-serif}
+.soon[hidden]{display:none}.vf.nomodel .vbar,.vf.nomodel .vhint{display:none}
+.vlist{--rad:24px;padding:8px}.vlist ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.vlist button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:58px minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px;border-radius:16px;cursor:pointer;transition:background .25s}
+.vlist button:hover{background:rgba(127,127,127,.12)}.vlist button[aria-current=true]{background:var(--ink);color:var(--bg)}
+.vlist button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.vlist .th{width:58px;height:42px;border-radius:9px;object-fit:cover;background:var(--card)}
+.vlist .th.mk{display:grid;place-items:center;background:var(--ink)}.vlist .th.mk span{width:38px;height:18px;background:var(--bg);-webkit-mask:url(img/logo-black.png) center/contain no-repeat;mask:url(img/logo-black.png) center/contain no-repeat}
+.vlist b{display:block;font-weight:500;font-size:14px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vlist small{display:block;font-size:12px;opacity:.65;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{font-size:11px;font-weight:500;padding:3px 8px;border-radius:999px;border:1px solid currentColor;opacity:.55;white-space:nowrap}.tag.on{opacity:1;border-color:var(--acc);background:var(--acc);color:#fff}
+.vf:fullscreen{aspect-ratio:auto;width:100vw;height:100vh;background:var(--bg);padding:2vh 2vw}
+.vf iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#e4e6ea}.vf iframe[hidden]{display:none}
+.vf.web .vbar,.vf.web .vhint{display:none}
+.vcov{all:unset;position:absolute;inset:0;z-index:3;display:grid;place-items:center;cursor:pointer;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.28))}.vcov[hidden]{display:none}
+.vcov span{--rad:999px;padding:12px 20px;font:500 15px Inter,sans-serif;color:var(--ink)}.vcov:focus-visible span{outline:2px solid var(--acc);outline-offset:3px}
+.vopen{position:absolute;right:14px;top:14px;z-index:4;padding:8px 14px;font-size:13px;color:var(--ink);text-decoration:none}.vopen[hidden]{display:none}
+@media(max-width:900px){.v3{grid-template-columns:1fr}.vf{aspect-ratio:4/4.2}}
 </style>
-<dialog id="dlg" aria-labelledby="dlgTitle"><button class="x" id="dlgX" aria-label="Close">×</button><div id="dlgBody"></div></dialog>
+<section class="band" id="three" style="padding-top:clamp(40px,6vw,80px)"><div class="wrap">
+  <div class="rhead"><h2 class="rv">Explore in 3D</h2><p class="mute rv">Walk around each design: drag to orbit, use the buttons to zoom. Models are being added project by project.</p></div>
+  <div class="v3">
+    <div class="vf" id="vf">
+      <span class="sh" aria-hidden="true"></span>
+      <span class="fg"><span class="lab" id="vlab"><i aria-hidden="true"></i>YF Studio mark</span>
+        <span class="im" id="vim">
+          <span class="vprog" id="vprog" aria-hidden="true"></span>
+          <model-viewer id="mv" alt="Interactive 3D model" camera-controls disable-zoom touch-action="pan-y" auto-rotate auto-rotate-delay="0" rotation-per-second="16deg" interaction-prompt="none" shadow-intensity="1.3" shadow-softness="0.8" exposure="0.95" environment-image="neutral" camera-orbit="-14deg 50deg 36m" field-of-view="26deg" ar ar-modes="webxr scene-viewer quick-look"></model-viewer>
+          <iframe id="vfr" title="Interactive 3D viewer of the Optik Seis store" allow="fullscreen" hidden></iframe>
+          <button class="vcov" id="vcov" type="button" hidden><span class="glass">Click to explore the store</span></button>
+          <a class="vopen glass" id="vopen" href="optik-seis-3d/" target="_blank" rel="noopener" hidden>Open full viewer ↗</a>
+          <div class="soon" id="soon" hidden><img id="soonImg" alt=""><p class="glass"><b>3D model coming soon</b><span id="soonT"></span></p></div>
+          <span class="vhint glass" id="vhint">Drag to orbit</span>
+          <span class="vbar glass" role="toolbar" aria-label="3D viewer controls">
+            <button type="button" id="vzo" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+            <button type="button" id="vzi" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+            <button type="button" id="vrot" aria-label="Auto-rotate" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button>
+            <button type="button" id="vrst" aria-label="Reset view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+            <button type="button" id="vfs" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            <button type="button" id="var" aria-label="View in your space (AR)" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></button>
+          </span>
+        </span>
+      </span>
+      <svg class="rim" aria-hidden="true"><path/></svg>
+    </div>
+    <div class="vlist glass"><ul id="vlist"></ul></div>
+  </div>
+</div></section>
 
 <style>
-.about{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) minmax(0,300px);gap:40px;align-items:start}
-.about .me{border-radius:12px;width:100%;height:auto;aspect-ratio:250/263;object-fit:cover;filter:grayscale(1)}
-.about .bio p{margin:0 0 14px;max-width:62ch}
-.tools{list-style:none;margin:0;padding:0;font-size:15px;border-top:1px solid var(--line)}
-.tools li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.tools span{color:var(--mute);white-space:nowrap}
-.side h3{margin-bottom:12px}
-@media(max-width:980px){.about{grid-template-columns:minmax(0,200px) minmax(0,1fr)}.about .side{grid-column:1/-1}}
-@media(max-width:600px){.about{grid-template-columns:1fr}.about .me{max-width:220px}}
+.facts{position:relative;isolation:isolate;overflow:hidden;padding:clamp(90px,12vw,170px) max(5vw,16px);color:#fff}
+.fbg{position:absolute;inset:-12% 0;z-index:-2;background:url(img/sayembara-px.png) center/cover;image-rendering:pixelated;transform:translateY(var(--py,0px))}
+.facts::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.05) 40%,rgba(0,0,0,.35))}
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.fc{--rad:24px;--gl:rgba(255,255,255,.14);--gbr:rgba(255,255,255,.35);--ghi:rgba(255,255,255,.6);padding:26px 22px 24px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.fc b{font:500 clamp(36px,4vw,56px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em}.fc span{font-size:14px;line-height:1.45;opacity:.92}
+.facts h2{margin-bottom:clamp(28px,4vw,48px);text-shadow:0 2px 24px rgba(0,0,0,.25)}
+@media(max-width:900px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:440px){.fc{min-height:160px;padding:20px 16px}}
 </style>
-<section class="band" id="about" style="background:var(--card)"><div class="wrap">
-  <h2 style="margin-bottom:32px">About</h2>
+<section class="facts" aria-labelledby="fh"><div class="fbg" id="fbg" aria-hidden="true"></div><div class="wrap">
+  <h2 id="fh" class="rv">In numbers</h2>
+  <div class="fgrid">
+    <div class="fc glass rv"><b>Top 15</b><span>UNNES ETALASE International Architecture Competition, 2026</span></div>
+    <div class="fc glass rv"><b>Top 10</b><span>Mendadak Sayembara render competition by Brickyplan</span></div>
+    <div class="fc glass rv"><b>4.00</b><span>GPA in semesters 3 and 4</span></div>
+    <div class="fc glass rv"><b>2017</b><span>Designing since then: graphic, motion and video before architecture</span></div>
+  </div>
+</div></section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,320px);gap:clamp(28px,4vw,56px);align-items:start;margin-top:40px}
+.me{position:relative;border-radius:16px;overflow:hidden}.me img{width:100%;aspect-ratio:250/263;object-fit:cover;filter:grayscale(1)}
+.bio p{margin:0 0 16px;max-width:62ch;font-size:17px}
+.tools{--rad:22px;padding:8px 20px}.tools h3{padding:14px 0 8px}.tools ul{list-style:none;margin:0;padding:0;font-size:15px}
+.tools li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.tools li span{color:var(--mute);white-space:nowrap}
+@media(max-width:1000px){.about{grid-template-columns:minmax(0,220px) minmax(0,1fr)}.tools{grid-column:1/-1}}@media(max-width:600px){.about{grid-template-columns:1fr}.me{max-width:240px}}
+</style>
+<section class="band" id="about"><div class="wrap">
+  <h2 class="rv">About</h2>
   <div class="about">
-    <img class="me" src="img/yafa.jpg" alt="Portrait of Yafa Rakhi in a dark blazer" width="250" height="263">
-    <div class="bio">
+    <div class="me"><img src="img/yafa.jpg" alt="Portrait of Yafa Rakhi in a dark blazer" width="250" height="263"></div>
+    <div class="bio rv">
       <p>I'm Muhammad Yafa Rakhi Tsinan, an architecture student in Civil Infrastructure Engineering and Architectural Design at Diponegoro University (2023–2027). My focus is architectural visualization, interior design and spatial representation.</p>
       <p>I have been designing since 2017, starting with graphic design, motion and video. That background shapes how I approach architecture: composition, light and storytelling matter to me as much as plans and sections.</p>
       <p>Through YF Studio I take on freelance work in visualization, event layout and visual identity, including the BRI Consumer Expo at BSB City, Semarang. I also use AI-assisted tools in post-production and digital presentation.</p>
       <p>Open to architecture and interior internships, junior roles and freelance archviz projects.</p>
     </div>
-    <div class="side"><h3>Tools</h3><ul class="tools" id="tools"></ul></div>
+    <div class="tools glass rv"><h3>Tools</h3><ul id="tools"></ul></div>
   </div>
 </div></section>
 
 <style>
-.rec{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
-.tl{list-style:none;margin:0;padding:0}
-.tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 24px;padding:18px 0;border-top:1px solid var(--line)}
+.rec{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);margin-top:40px}
+.tl,.aw{list-style:none;margin:0;padding:0}.tl li{display:grid;grid-template-columns:160px minmax(0,1fr);gap:4px 24px;padding:20px 0;border-top:1px solid var(--line)}
 .tl time{font-size:14px;color:var(--mute);white-space:nowrap}.tl b{font-weight:500}.tl p{margin:4px 0 0;font-size:15px;color:var(--mute)}
-.aw{list-style:none;margin:0;padding:0}.aw li{padding:14px 0;border-top:1px solid var(--line);font-size:15px}.aw b{display:block;font-weight:500;font-size:16px}
-.rec h3{margin-bottom:6px}
-.pic2{margin:28px 0 0}.pic2 img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px}.pic2 figcaption{font-size:13px;color:var(--mute);padding-top:8px}
+.aw li{padding:16px 0;border-top:1px solid var(--line);font-size:15px}.aw b{display:block;font-weight:500;font-size:16px}.rec h3{margin-bottom:8px}
 @media(max-width:860px){.rec{grid-template-columns:1fr}}@media(max-width:520px){.tl li{grid-template-columns:1fr}}
 </style>
-<section class="band" id="record"><div class="wrap">
-  <h2 style="margin-bottom:32px">Experience and recognition</h2>
+<section class="band" id="record" style="padding-top:0"><div class="wrap">
+  <h2 class="rv">Experience and recognition</h2>
   <div class="rec">
     <div><h3>Experience</h3><ol class="tl" id="tl"></ol>
-      <h3 style="margin-top:32px">Education</h3>
-      <ol class="tl"><li><time>2023 – 2027</time><div><b>Diponegoro University</b><p>Bachelor of Applied Science, Civil Infrastructure Engineering and Architectural Design</p></div></li></ol>
-    </div>
-    <div><h3>Recognition</h3><ul class="aw" id="aw"></ul>
-      <figure class="pic2"><img src="img/sayembara.jpg" alt="Daytime render of a white two-storey house wrapped in a timber lattice screen, surrounded by trees" width="628" height="960" loading="lazy"><figcaption>Top 10 entry, Mendadak Sayembara by Brickyplan — SketchUp and D5 Render</figcaption></figure>
-    </div>
+      <h3 style="margin-top:36px">Education</h3>
+      <ol class="tl"><li><time>2023 – 2027</time><div><b>Diponegoro University</b><p>Bachelor of Applied Science, Civil Infrastructure Engineering and Architectural Design</p></div></li></ol></div>
+    <div><h3>Recognition</h3><ul class="aw" id="aw"></ul></div>
   </div>
 </div></section>
 
 <style>
-.gd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;border-top:1px solid var(--line);padding-top:32px}
-.gd h3{font-size:clamp(24px,2.6vw,32px)}.gd p{margin:10px 0 0;color:var(--mute);max-width:64ch}
+.gd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;border-top:1px solid var(--line);padding-top:36px}
+.gd h3{font-size:clamp(24px,2.6vw,34px)}.gd p{margin:10px 0 0;color:var(--mute);max-width:64ch}.gd .cta{display:flex;flex-wrap:wrap;gap:10px}
 @media(max-width:700px){.gd{grid-template-columns:1fr}}
 </style>
 <section class="band" style="padding-top:0"><div class="wrap gd">
   <div><h3>Graphic, motion and video</h3><p>Visual work since 2017, before architecture: the 145th anniversary logo for Darul Ulum Jombang, event identity for Kejurnas Atletik Jogja 2024, and motion design for Diponegoro's ODM 2024 orientation.</p></div>
-  <div class="cta" style="margin:0"><a class="btn" href="https://drive.google.com/file/d/1hgApvVhBtCPcZw2YTSMXK8153w-O1H1s/view">Graphic design portfolio</a><a class="btn" href="https://www.behance.net/YFSTUDIO">Behance</a></div>
+  <div class="cta"><a class="btn glass" href="https://drive.google.com/file/d/1hgApvVhBtCPcZw2YTSMXK8153w-O1H1s/view">Graphic design portfolio</a><a class="btn glass" href="https://www.behance.net/YFSTUDIO">Behance</a></div>
 </div></section>
 
 <style>
-.contact{background:var(--ink);color:var(--bg)}
-.contact h2{font-size:clamp(40px,7vw,96px);letter-spacing:-.04em}
-.contact .mail{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:28px 0 36px}
-.contact .mail a{font:500 clamp(22px,3vw,36px) "Inter Tight",sans-serif;text-decoration:none;border-bottom:2px solid var(--acc)}
-.contact .btn{border-color:var(--bg);color:var(--bg)}.contact .btn:hover{border-color:var(--acc);color:var(--acc)}
-.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 24px;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
-.links a{display:block;padding:16px 0;font-weight:500;text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
-.links a span{display:block;opacity:.6;font-size:14px;font-weight:400}
+.contact{background:#0f0f0f;color:#f2f2ef;--gl:rgba(255,255,255,.08);--gbr:rgba(255,255,255,.16);--ghi:rgba(255,255,255,.28);--line:rgba(255,255,255,.14);--ink:#f2f2ef;--bg:#0f0f0f}
+#lg{display:block;width:100%;height:clamp(150px,24vw,330px);color:#f2f2ef;touch-action:pan-y}
+.contact .row{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:24px;margin-top:clamp(28px,4vw,48px)}
+.contact h2{font-size:clamp(40px,6vw,84px)}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:18px}.mail a{font:500 clamp(22px,2.6vw,34px) "Inter Tight",sans-serif;text-decoration:none;border-bottom:2px solid var(--acc)}
+.links{display:flex;flex-wrap:wrap;gap:8px;max-width:560px}.links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;font-size:15px;text-decoration:none;transition:transform .3s}.links a:hover{transform:translateY(-2px)}.links a span{opacity:.6;font-size:13px}
 </style>
 <section class="band contact" id="contact"><div class="wrap">
-  <h2>Get in touch</h2>
-  <div class="mail"><a href="mailto:myafa8@gmail.com">myafa8@gmail.com</a><button class="btn" id="copy" type="button">Copy email</button><span id="copied" role="status" style="font-size:14px;opacity:.7"></span></div>
-  <div class="links">
-    <a href="https://www.linkedin.com/in/yafarakhi/">LinkedIn <span>/in/yafarakhi</span></a>
-    <a href="https://www.instagram.com/yafarakhi/">Instagram <span>@yafarakhi</span></a>
-    <a href="https://www.behance.net/YFSTUDIO">Behance <span>YFSTUDIO</span></a>
-    <a href="https://www.tiktok.com/@yfcdesign">TikTok <span>@yfcdesign</span></a>
-    <a href="https://wa.me/6288228821632">WhatsApp <span>+62 882 2882 1632</span></a>
+  <canvas id="lg" role="img" aria-label="YF Studio logo drawn as a grid of pixels that move away from the pointer"></canvas>
+  <div class="row">
+    <div><h2>Get in touch</h2><div class="mail"><a href="mailto:myafa8@gmail.com">myafa8@gmail.com</a><button class="btn glass" id="copy" type="button">Copy email</button><span id="copied" role="status" style="font-size:14px;opacity:.7"></span></div></div>
+    <nav class="links" aria-label="Profiles">
+      <a class="glass" href="https://www.linkedin.com/in/yafarakhi/">LinkedIn <span>/in/yafarakhi</span></a>
+      <a class="glass" href="https://www.instagram.com/yafarakhi/">Instagram <span>@yafarakhi</span></a>
+      <a class="glass" href="https://www.behance.net/YFSTUDIO">Behance <span>YFSTUDIO</span></a>
+      <a class="glass" href="https://www.tiktok.com/@yfcdesign">TikTok <span>@yfcdesign</span></a>
+      <a class="glass" href="https://wa.me/6288228821632">WhatsApp <span>+62 882 2882 1632</span></a>
+    </nav>
   </div>
 </div></section>
 
 <style>
-.tb{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));border:1px solid var(--line);font-size:14px}
-.tb div{padding:10px 14px;border-left:1px solid var(--line)}.tb div:first-child{border-left:0}
-.tb small{display:block;color:var(--mute);font-size:12px}
+footer{padding:22px max(5vw,16px) 30px}.tb{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));border:1px solid var(--line);font-size:14px}
+.tb div{padding:10px 14px;border-left:1px solid var(--line)}.tb div:first-child{border-left:0}.tb small{display:block;color:var(--mute);font-size:12px}
 @media(max-width:700px){.tb{grid-template-columns:1fr 1fr}.tb div{border-left:0;border-top:1px solid var(--line)}.tb div:first-child{grid-column:1/-1;border-top:0}}
+dialog{width:min(1100px,94vw);max-height:92vh;padding:0;border:0;border-radius:26px;color:var(--ink);background:light-dark(rgba(246,246,243,.8),rgba(24,24,24,.8));-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);box-shadow:inset 0 1px 0 var(--ghi),inset 0 0 0 1px var(--gbr),0 40px 90px -20px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(10,10,10,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog[open]{animation:dlin .5s cubic-bezier(.2,.7,.2,1)}@keyframes dlin{from{opacity:0;transform:translateY(20px) scale(.98)}}
+.dl{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.dl .pics{display:grid;gap:8px;padding:10px;align-content:start}.dl .pics .dimg{position:relative;border-radius:16px;overflow:hidden;background:var(--card)}.dl .pics img{width:100%}
+.dl .txt{padding:30px 28px 26px;display:flex;flex-direction:column;gap:16px}.dl .kind{color:var(--mute);font-size:14px;margin:6px 0 0}.dl p{margin:0}
+.specs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:0;font-size:14px;border-top:1px solid var(--line);padding-top:14px}.specs dt{color:var(--mute)}.specs dd{margin:0}
+.dbar{display:flex;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}.dbar .btn{min-height:44px;font-size:14px;padding:0 16px}
+.x{position:sticky;top:12px;float:right;margin:12px 12px 0 0;z-index:2;width:44px;height:44px;border:0;border-radius:50%;color:var(--ink);font-size:22px;cursor:pointer}
+@media(max-width:760px){.dl{grid-template-columns:1fr}.dl .txt{padding:22px 18px}}
 </style>
-<footer class="band" style="padding-block:28px"><div class="wrap tb">
-  <div><small>Project</small>Yafa Rakhi — Portfolio website</div>
-  <div><small>Drawn by</small>YF Studio</div>
-  <div><small>Location</small>Semarang · Jakarta</div>
-  <div><small>Scale</small>1:1</div>
-  <div><small>Revision</small>2026</div>
+<footer><div class="wrap tb">
+  <div><small>Project</small>Yafa Rakhi — Portfolio website</div><div><small>Drawn by</small>YF Studio</div><div><small>Location</small>Semarang · Jakarta</div><div><small>Scale</small>1:1</div><div><small>Revision</small>2026</div>
 </div></footer>
+<dialog id="dlg" aria-labelledby="dlgTitle"><button class="x glass" id="dlgX" aria-label="Close">×</button><div id="dlgBody"></div></dialog>
 
 <script>
 {
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const css=(el,p)=>getComputedStyle(el)[p];
+const LOGO=['##........###########','##.......##########..','####....######.......','..###...##..##.......','...######....###.....','.....#######..##.....','....####......###....','...###.........###...','..###...........###..','..##.............##..'];
+const LC=[];LOGO.forEach((r,j)=>[...r].forEach((c,i)=>{if(c==='#')LC.push([i,j])}));
 const P=[
  {id:'maison',t:'Maison de la Vie & Arah Coffee',k:'Dual-function building',c:['architecture'],m:'Studio III, semester 4',img:['maison.jpg','maison-bedroom.jpg','maison-living.jpg'],
   b:'A dual-function building that joins private and commercial life. Maison de la Vie is a contemporary home of bold square forms, simple and serene; Arah Coffee gives the corner a Japandi touch, minimal, warm and open. Two worlds, one design.',
@@ -234,7 +306,7 @@ const P=[
  {id:'japandi',t:'Tea Time Living',k:'Japandi kitchen and living',c:['interior','visualization'],m:'Interior Design, semester 4',img:['japandi.jpg'],
   b:'A warm-minimalist lounge inspired by Japandi: natural wood tones, soft light and clean lines. Lounge, dining and a kitchen bar share one open plan, with slatted wood, built-in shelving with ambient light and natural textures. Developed in two weeks in SketchUp and D5 Render, with a physical material moodboard.',
   s:[['Floor area','57 m²'],['Type','Interior'],['Tools','SketchUp, D5 Render'],['Course','Interior Design, semester 4']]},
- {id:'optik',t:'Optik Seis Retail & Outlet',k:'Retail interior',c:['interior','visualization'],m:'Interior Design, semester 4',img:['optik.jpg'],
+ {id:'optik',t:'Optik Seis Retail & Outlet',k:'Retail interior',c:['interior','visualization'],m:'Interior Design, semester 4',img:['optik.jpg'],web3d:'optik-seis-3d/',
   b:'Interiors for an optical brand in two formats. The retail store carries a futuristic, industrial language; the outlet adapts it into a compact, efficient format with clear circulation, product-focused displays and selective art installations for high traffic.',
   s:[['Sites','Java Supermall and Jl. Gajahmada No. 34, Semarang'],['Floor area','75 m² (outlet)'],['Type','Retail and outlet store'],['Course','Interior Design, semester 4']]},
  {id:'winggarsa',t:'Winggarsa — Wisma Lingga Karsa',k:'Residential care for the elderly',c:['architecture','competition'],m:'WEX UGM 2025, team entry',img:['winggarsa.jpg'],
@@ -254,42 +326,129 @@ const X=[
  ['Aug 2023 – now','Founder and Lead Designer','YF Studio, Semarang','Freelance visualization, event layout and visual identity, including the BRI Consumer Expo at BSB City.'],
  ['Mar 2024 – May 2026','Graphic Designer','CV Dipo Creativindo (Diporental), Semarang','Social content for Saitama Production, Moby Expert and Furnimalis, plus visuals for a major Diporental event.'],
  ['Sep 2024 – Jun 2025','Media and Communication','HMSA, Diponegoro University','Lead video editor for the association’s company profile; feed templates and content.'],
- ['Jun – Aug 2024','Creative Media','ODM 2024, Diponegoro University','Feed typography and motion, guest-star reveals, and 10 mosaic designs performed by over 3,600 students.']
-];
-const A=[
- ['Top 15','UNNES ETALASE International Architecture Competition — Palawan Resource Cycle, Aug 2026'],
- ['Top 10 finalist','Mendadak Sayembara render competition, Brickyplan'],
- ['Participant','WEX UGM 2025 and OLIVIA UB 2025 design competitions'],
- ['Speaker','Graphic design sessions at Universitas Gadjah Mada (2024) and FKM Undip'],
- ['Course','EDGE — Designing for Greater Efficiency, Mar 2025']
-];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const $=id=>document.getElementById(id);
-let cur='all';
-const card=p=>`<button class="card" type="button" data-id="${p.id}" aria-haspopup="dialog"><div class="ph"><img src="img/${p.img[0]}" alt="" loading="lazy"></div><h3>${esc(p.t)}</h3><p>${esc(p.k)} · ${esc(p.m)}</p></button>`;
-const list=()=>P.filter(p=>cur==='all'||p.c.includes(cur));
-function draw(){const L=list();$('grid').innerHTML=L.length?L.map(card).join(''):'<p class="empty">No projects in this category yet.</p>';
- $('filters').innerHTML=F.map(([v,l])=>`<button type="button" data-f="${v}" aria-pressed="${v===cur}">${l}</button>`).join('');}
-$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;draw();});
-$('grid').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)open(b.dataset.id);});
-const dlg=$('dlg');
-function open(id){const L=list(),i=L.findIndex(p=>p.id===id),p=L[i];if(!p)return;
- const prev=L[(i-1+L.length)%L.length],next=L[(i+1)%L.length];
- $('dlgBody').innerHTML=`<div class="dl"><div class="pics">${p.img.map((f,n)=>`<img src="img/${f}" alt="${esc(p.t)}, image ${n+1} of ${p.img.length}">`).join('')}</div>
- <div class="txt"><div><h2 id="dlgTitle" style="font-size:clamp(28px,3vw,38px)">${esc(p.t)}</h2><p class="kind">${esc(p.k)}</p></div><p>${esc(p.b)}</p>
- <dl class="specs">${p.s.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
- <div class="dbar">${L.length>1?`<button class="btn" type="button" data-go="${prev.id}">← ${esc(prev.t)}</button><button class="btn" type="button" data-go="${next.id}">${esc(next.t)} →</button>`:''}</div></div></div>`;
- if(!dlg.open){try{dlg.showModal()}catch(err){dlg.setAttribute('open','')}}dlg.scrollTop=0;}
-$('dlgBody').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)open(b.dataset.go);});
-$('dlgX').addEventListener('click',()=>dlg.close());
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
-document.addEventListener('keydown',e=>{if(!dlg.open)return;const btns=$('dlgBody').querySelectorAll('[data-go]');if(btns.length<2)return;
- if(e.key==='ArrowLeft')open(btns[0].dataset.go);if(e.key==='ArrowRight')open(btns[1].dataset.go);});
+ ['Jun – Aug 2024','Creative Media','ODM 2024, Diponegoro University','Feed typography and motion, guest-star reveals, and 10 mosaic designs performed by over 3,600 students.']];
+const A=[['Top 15','UNNES ETALASE International Architecture Competition — Palawan Resource Cycle, Aug 2026'],['Top 10 finalist','Mendadak Sayembara render competition, Brickyplan'],['Participant','WEX UGM 2025 and OLIVIA UB 2025 design competitions'],['Speaker','Graphic design sessions at Universitas Gadjah Mada (2024) and FKM Undip'],['Course','EDGE — Designing for Greater Efficiency, Mar 2025']];
+
+/* reveal on scroll */
+const ro=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}},{threshold:.12});
+const watch=root=>root.querySelectorAll('.rv:not(.in)').forEach(el=>ro.observe(el));
+
+/* hero name: letters blur in */
+const hn=$('hn');hn.setAttribute('aria-label','Yafa Rakhi');let d=0;
+hn.innerHTML=['Yafa','Rakhi'].map(w=>[...w].map(ch=>`<span class="ch" aria-hidden="true" style="--d:${d++}">${ch}</span>`).join('')).join('<br>');
+
+/* pixel loader: the YF logo assembles, then the screen dissolves */
+function loader(done){const ld=$('ld');if(!ld)return done();if(reduce){ld.remove();return done()}
+ const cv=$('ldc'),g=cv.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;g.scale(dpr,dpr);
+ const s=Math.floor(Math.min(W/30,24)),ox=Math.round((W-21*s)/2),oy=Math.round((H-10*s)/2),ord=LC.map(()=>Math.random());
+ const G=Math.ceil(Math.max(W,H)/16),gc=Math.ceil(W/G),gr=Math.ceil(H/G),cells=[];for(let j=0;j<gr;j++)for(let i=0;i<gc;i++)cells.push([i,j,Math.random()*.7+(i/gc)*.3]);
+ const B=css(document.body,'backgroundColor'),I=css(document.body,'color'),t0=performance.now();let fired=false;ld.style.background='transparent';
+ (function f(now){const t=now-t0;g.clearRect(0,0,W,H);g.fillStyle=B;g.fillRect(0,0,W,H);g.fillStyle=I;const a=Math.min(1,t/650);
+  LC.forEach(([i,j],k)=>{if(ord[k]<a)g.fillRect(ox+i*s,oy+j*s,s-1,s-1)});
+  if(t>900){if(!fired){fired=true;done()}const b=Math.min(1,(t-900)/700);for(const[i,j,o]of cells)if(o<b)g.clearRect(i*G,j*G,G,G)}
+  if(t<1650)requestAnimationFrame(f);else ld.remove()})(t0);}
+
+const raf2=f=>requestAnimationFrame(f);
+
+/* folder silhouette: one rounded outline (tab, shoulder, body) used as the glass clip and the rim */
+function folderShape(fg){const w=fg.clientWidth,h=fg.clientHeight;if(!w||!h)return;
+ const th=Math.max(34,Math.round(h*.115)),r=Math.round(Math.min(26,Math.max(14,w*.032))),rt=Math.round(Math.min(18,th*.34)),sw=Math.round(Math.min(78,Math.max(34,w*.085))),pd=Math.max(8,Math.round(w*.024));
+ fg.style.setProperty('--th',th+'px');const lab=fg.querySelector('.lab');lab.style.maxWidth='none';
+ const tw=Math.round(Math.min(w-sw-r-24,Math.max(w*.34,lab.scrollWidth+th*.45)));lab.style.maxWidth=(tw+sw*.25)+'px';
+ const d=`M0 ${rt}A${rt} ${rt} 0 0 1 ${rt} 0L${tw} 0C${tw+sw*.5} 0 ${tw+sw*.5} ${th} ${tw+sw} ${th}L${w-r} ${th}A${r} ${r} 0 0 1 ${w} ${th+r}L${w} ${h-r}A${r} ${r} 0 0 1 ${w-r} ${h}L${r} ${h}A${r} ${r} 0 0 1 0 ${h-r}Z`;
+ fg.style.clipPath=`path("${d}")`;const sv=fg.parentElement.querySelector('.rim');sv.setAttribute('viewBox',`0 0 ${w} ${h}`);sv.querySelector('path').setAttribute('d',d);
+ fg.style.setProperty('--pd',pd+'px');fg.style.setProperty('--ir',Math.max(8,r-pd*.5)+'px')}
+const fro=new ResizeObserver(es=>es.forEach(e=>folderShape(e.target)));
+
+/* project ring */
+function ring(){const st=$('stage'),r=$('ring'),lab=$('now'),N=P.length,step=360/N;r.style.setProperty('--n',N);
+ r.innerHTML=P.map((p,i)=>`<button type="button" style="--i:${i}" data-id="${p.id}" aria-label="Open ${esc(p.t)}"><span class="sh" aria-hidden="true"></span><span class="fg"><span class="lab"><i aria-hidden="true"></i>${esc(p.t)}</span><span class="im"><img src="img/${p.img[0]}" alt="" draggable="false"></span></span><svg class="rim" aria-hidden="true"><path/></svg></button>`).join('');
+ let R=0;const setR=()=>{R=Math.round(r.clientWidth*1.3)};setR();new ResizeObserver(setR).observe(r);const bs=[...r.children];r.querySelectorAll('.fg').forEach(f=>{folderShape(f);fro.observe(f)});let a=0,v=0,drag=null,moved=0,last=performance.now(),vis=false,front=-1,lastY=scrollY;
+ function frame(now){const dt=Math.min(50,now-last);last=now;if(!drag&&!reduce){a-=dt*.012;a+=v;v*=.94}
+  const sy=scrollY;if(!reduce)a+=(sy-lastY)*.1;lastY=sy;r.style.transform=`translateZ(${-R}px) rotateX(-5deg) rotateY(${a.toFixed(3)}deg)`;
+  bs.forEach((b,i)=>{const c=Math.cos((a+i*step)*Math.PI/180);b.style.opacity=(.22+.78*Math.max(0,c)).toFixed(3)});
+  const f=((Math.round(-a/step)%N)+N)%N;if(f!==front){front=f;lab.innerHTML=`<b>${esc(P[f].t)}</b><span>${esc(P[f].k)}</span>`}
+  if(vis&&!reduce)requestAnimationFrame(frame)}
+ st.addEventListener('pointerdown',e=>{drag={x:e.clientX,a};moved=0});
+ addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;moved=Math.max(moved,Math.abs(dx));const na=drag.a+dx*.28;v=(na-a)*.4;a=na;if(reduce)frame(performance.now())});
+ addEventListener('pointerup',()=>{drag=null});addEventListener('pointercancel',()=>{drag=null});
+ r.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&moved<6)openP(b.dataset.id,P)});
+ bs.forEach((b,i)=>b.addEventListener('focus',()=>{a=-i*step;v=0;if(reduce)frame(performance.now())}));
+ new IntersectionObserver(es=>{const was=vis;vis=es[0].isIntersecting;if(vis&&!was){last=performance.now();requestAnimationFrame(frame)}}).observe(st);
+ frame(performance.now());}
+
+/* grid, filters, dialog */
+let cur='all';const list=()=>P.filter(p=>cur==='all'||p.c.includes(cur));
+const card=p=>`<button class="card" type="button" data-id="${p.id}" aria-haspopup="dialog"><div class="ph"><img src="img/${p.img[0]}" alt="" loading="lazy"><span class="opn glass">Open project</span></div><div class="meta"><h3>${esc(p.t)}</h3><span>${esc(p.k)} · ${esc(p.m)}</span></div></button>`;
+function drawGrid(){const L=list(),gr=$('grid');gr.innerHTML=L.length?L.map(card).join(''):'<p class="mute">No projects in this category yet.</p>';
+ $('filters').innerHTML=F.map(([v,l])=>`<button type="button" data-f="${v}" aria-pressed="${v===cur}">${l}</button>`).join('');
+ watch(gr)}
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;drawGrid()});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)openP(b.dataset.id,list())});
+const dlg=$('dlg');let dl=P;
+function openP(id,L){dl=L;const i=L.findIndex(p=>p.id===id),p=L[i];if(!p)return;const pv=L[(i-1+L.length)%L.length],nx=L[(i+1)%L.length];
+ $('dlgBody').innerHTML=`<div class="dl"><div class="pics">${p.img.map((f,n)=>`<div class="dimg"><img src="img/${f}" alt="${esc(p.t)}, image ${n+1} of ${p.img.length}"></div>`).join('')}</div>
+ <div class="txt"><div><h2 id="dlgTitle" style="font-size:clamp(28px,3vw,40px)">${esc(p.t)}</h2><p class="kind">${esc(p.k)}</p></div><p>${esc(p.b)}</p>
+ <dl class="specs">${p.s.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>${p.m3d||p.web3d?`<button class="btn ink" type="button" data-3d="${p.id}" style="align-self:flex-start">View in 3D</button>`:''}
+ <div class="dbar">${L.length>1?`<button class="btn glass" type="button" data-go="${pv.id}">← ${esc(pv.t)}</button><button class="btn glass" type="button" data-go="${nx.id}">${esc(nx.t)} →</button>`:''}</div></div></div>`;
+ if(!dlg.open){try{dlg.showModal()}catch(err){dlg.setAttribute('open','')}}dlg.scrollTop=0}
+$('dlgBody').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)openP(b.dataset.go,dl);const t=e.target.closest('[data-3d]');if(t){dlg.close();v3show(t.dataset['3d']);$('three').scrollIntoView({behavior:reduce?'auto':'smooth'})}});
+$('dlgX').addEventListener('click',()=>dlg.close());dlg.addEventListener('close',()=>setTimeout(()=>{const a=document.activeElement;if(a&&a.closest&&a.closest('#ring'))a.blur()},0));dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+document.addEventListener('keydown',e=>{if(!dlg.open)return;const b=$('dlgBody').querySelectorAll('[data-go]');if(b.length<2)return;if(e.key==='ArrowLeft')b[0].click();if(e.key==='ArrowRight')b[1].click()});
+
+/* 3D viewer: model-viewer loads only when the section comes near; each project gets a .glb when ready */
+const DEMO={id:'mark',t:'YF Studio mark',k:'Demo: the pixel logo as a massing model',m3d:'data:model/gltf-binary;base64,Z2xURgIAAACEWAAAqAkAAEpTT057InNjZW5lIjowLCJzY2VuZXMiOlt7Im5vZGVzIjpbMCwxLDJdfV0sImFzc2V0Ijp7InZlcnNpb24iOiIyLjAiLCJnZW5lcmF0b3IiOiJodHRwczovL2dpdGh1Yi5jb20vbWlrZWRoL3RyaW1lc2gifSwiYWNjZXNzb3JzIjpbeyJjb21wb25lbnRUeXBlIjo1MTI1LCJ0eXBlIjoiU0NBTEFSIiwiYnVmZmVyVmlldyI6MCwiY291bnQiOjI4ODAsIm1heCI6WzYzOV0sIm1pbiI6WzBdfSx7ImNvbXBvbmVudFR5cGUiOjUxMjYsInR5cGUiOiJWRUMzIiwiYnl0ZU9mZnNldCI6MCwiYnVmZmVyVmlldyI6MSwiY291bnQiOjY0MCwibWF4IjpbMTAuNDQ5OTk5ODA5MjY1MTM3LDMuNjM3MjgwOTQxMDA5NTIxNSw0Ljk0OTk5OTgwOTI2NTEzN10sIm1pbiI6Wy0xMC40NDk5OTk4MDkyNjUxMzcsMC4xMTk5OTk5OTczMTc3OTA5OSwtNC45NDk5OTk4MDkyNjUxMzddfSx7ImNvbXBvbmVudFR5cGUiOjUxMjUsInR5cGUiOiJTQ0FMQVIiLCJidWZmZXJWaWV3IjoyLCJjb3VudCI6MTA4LCJtYXgiOlsyM10sIm1pbiI6WzBdfSx7ImNvbXBvbmVudFR5cGUiOjUxMjYsInR5cGUiOiJWRUMzIiwiYnl0ZU9mZnNldCI6MCwiYnVmZmVyVmlldyI6MywiY291bnQiOjI0LCJtYXgiOls3LjQ0OTk5OTgwOTI2NTEzNywyLjI5MjM0ODE0NjQzODU5ODYsMy45NTAwMDAwNDc2ODM3MTZdLCJtaW4iOlstOS40NDk5OTk4MDkyNjUxMzcsMC4xMTk5OTk5OTczMTc3OTA5OSwtNC45NDk5OTk4MDkyNjUxMzddfSx7ImNvbXBvbmVudFR5cGUiOjUxMjUsInR5cGUiOiJTQ0FMQVIiLCJidWZmZXJWaWV3Ijo0LCJjb3VudCI6MzYsIm1heCI6WzddLCJtaW4iOlswXX0seyJjb21wb25lbnRUeXBlIjo1MTI2LCJ0eXBlIjoiVkVDMyIsImJ5dGVPZmZzZXQiOjAsImJ1ZmZlclZpZXciOjUsImNvdW50Ijo4LCJtYXgiOlsxMS42MDAwMDAzODE0Njk3MjcsMC4xMTk5OTk5OTczMTc3OTA5OSw2LjE5OTk5OTgwOTI2NTEzN10sIm1pbiI6Wy0xMS42MDAwMDAzODE0Njk3MjcsMC4wLC02LjE5OTk5OTgwOTI2NTEzN119XSwibWVzaGVzIjpbeyJuYW1lIjoiYmxvY2tzIiwiZXh0cmFzIjp7InNoYXBlIjoiYm94IiwiZXh0ZW50cyI6WzAuOSwyLjE0NTI0NjA2NzY3NDA4NjUsMC45XX0sInByaW1pdGl2ZXMiOlt7ImF0dHJpYnV0ZXMiOnsiUE9TSVRJT04iOjF9LCJpbmRpY2VzIjowLCJtb2RlIjo0LCJtYXRlcmlhbCI6MH1dfSx7Im5hbWUiOiJhY2NlbnQiLCJleHRyYXMiOnsic2hhcGUiOiJib3giLCJleHRlbnRzIjpbMC45LDEuMzgzMDU5NTg0MjgyMjM1NSwwLjldfSwicHJpbWl0aXZlcyI6W3siYXR0cmlidXRlcyI6eyJQT1NJVElPTiI6M30sImluZGljZXMiOjIsIm1vZGUiOjQsIm1hdGVyaWFsIjoxfV19LHsibmFtZSI6InNsYWIiLCJleHRyYXMiOnsic2hhcGUiOiJib3giLCJleHRlbnRzIjpbMjMuMiwwLjEyLDEyLjRdfSwicHJpbWl0aXZlcyI6W3siYXR0cmlidXRlcyI6eyJQT1NJVElPTiI6NX0sImluZGljZXMiOjQsIm1vZGUiOjQsIm1hdGVyaWFsIjoyfV19XSwibWF0ZXJpYWxzIjpbeyJwYnJNZXRhbGxpY1JvdWdobmVzcyI6eyJiYXNlQ29sb3JGYWN0b3IiOlswLjgsMC43ODAzOTIxNTY4NjI3NDUxLDAuNzQxMTc2NDcwNTg4MjM1MywxLjBdLCJyb3VnaG5lc3NGYWN0b3IiOjAuODUsIm1ldGFsbGljRmFjdG9yIjowLjB9LCJuYW1lIjoicGxhc3RlciIsImRvdWJsZVNpZGVkIjpmYWxzZX0seyJwYnJNZXRhbGxpY1JvdWdobmVzcyI6eyJiYXNlQ29sb3JGYWN0b3IiOlswLjE0MTE3NjQ3MDU4ODIzNTMsMC4zNDExNzY0NzA1ODgyMzUzLDAuOTYwNzg0MzEzNzI1NDkwMiwxLjBdLCJyb3VnaG5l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bAAAAG8AAABtAAAAbgAAAHEAAABzAAAAcAAAAHQAAABxAAAAcAAAAHAAAABzAAAAcgAAAHIAAAB0AAAAcAAAAHEAAAB3AAAAcwAAAHUAAABxAAAAdAAAAHUAAAB3AAAAcQAAAHMAAAB3AAAAcgAAAHYAAAB0AAAAcgAAAHIAAAB3AAAAdgAAAHYAAAB1AAAAdAAAAHcAAAB1AAAAdgAAAHkAAAB7AAAAeAAAAHwAAAB5AAAAeAAAAHgAAAB7AAAAegAAAHoAAAB8AAAAeAAAAHkAAAB/AAAAewAAAH0AAAB5AAAAfAAAAH0AAAB/AAAAeQAAAHsAAAB/AAAAegAAAH4AAAB8AAAAegAAAHoAAAB/AAAAfgAAAH4AAAB9AAAAfAAAAH8AAAB9AAAAfgAAAIEAAACDAAAAgAAAAIQAAACBAAAAgAAAAIAAAACDAAAAggAAAIIAAACEAAAAgAAAAIEAAACHAAAAgwAAAIUAAACBAAAAhAAAAIUAAACHAAAAgQAAAIMAAACHAAAAggAAAIYAAACEAAAAggAAAIIAAACHAAAAhgAAAIYAAACFAAAAhAAAAIcAAACFAAAAhgAAAIkAAACLAAAAiAAAAIwAAACJAAAAiAAAAIgAAACLAAAAigAAAIoAAACMAAAAiAAAAIkAAACPAAAAiwAAAI0AAACJAAAAjAAAAI0AAACPAAAAiQAAAIsAAACPAAAAigAAAI4AAACMAAAAigAAAIoAAACPAAAAjgAAAI4AAACNAAAAjAAAAI8AAACNAAAAjgAAAJEAAACTAAAAkAAAAJQAAACRAAAAkAAAAJAAAACTAAAAkgAAAJIAAACUAAAAkAAAAJEAAACXAAAAkwAAAJUAAACRAAAAlAAAAJUAAACXAAAAkQAAAJMAAACXAAAAkgAAAJYAAACUAAAAkgAAAJIAAACXAAAAlgAAAJYAAACVAAAAlAAAAJcAAACVAAAAlgAAAJkAAACbAAAAmAAAAJwAAACZAAAAmAAAAJgAAACbAAAAmgAAAJoAAACcAAAAmAAAAJkAAACfAAAAmwAAAJ0AAACZAAAAnAAAAJ0AAACfAAAAmQAAAJsAAACfAAAAmgAAAJ4AAACcAAAAmgAAAJoAAACfAAAAngAAAJ4AAACdAAAAnAAAAJ8AAACdAAAAngAAAKEAAACjAAAAoAAAAKQAAAChAAAAoAAAAKAAAACjAAAAogAAAKIAAACkAAAAoAAAAKEAAACnAAAAowAAAKUAAAChAAAApAAAAKUAAACnAAAAoQAAAKMAAACnAAAAogAAAKYAAACkAAAAogAAAKIAAACnAAAApgAAAKYAAAClAAAApAAAAKcAAAClAAAApgAAAKkAAACrAAAAqAAAAKwAAACpAAAAqAAAAKgAAACrAAAAqgAAAKoAAACsAAAAqAAAAKkAAACvAAAAqwAAAK0AAACpAAAArAAAAK0AAACvAAAAqQAAAKsAAACvAAAAqgAAAK4AAACsAAAAqgAAAKoAAACvAAAArgAAAK4AAACtAAAArAAAAK8AAACtAAAArgAAALEAAACzAAAAsAAAALQAAACxAAAAsAAAALAAAACzAAAAsgAAALIAAAC0AAAAsAAAALEAAAC3AAAAswAAALUAAACxAAAAtAAAALUAAAC3AAAAsQAAALMAAAC3AAAAsgAAALYAAAC0AAAAsgAAALIAAAC3AAAAtgAAALYAAAC1AAAAtAAAALcAAAC1AAAAtgAAALkAAAC7AAAAuAAAALwAAAC5AAAAuAAAALgAAAC7AAAAugAAALoAAAC8AAAAuAAAALkAAAC/AAAAuwAAAL0AAAC5AAAAvAAAAL0AAAC/AAAAuQAAALsAAAC/AAAAugAAAL4AAAC8AAAAugAAALoAAAC/AAAAvgAAAL4AAAC9AAAAvAAAAL8AAAC9AAAAvgAAAMEAAADDAAAAwAAAAMQAAADBAAAAwAAAAMAAAADDAAAAwgAAAMIAAADEAAAAwAAAAMEAAADHAAAAwwAAAMUAAADBAAAAxAAAAMUAAADHAAAAwQAAAMMAAADHAAAAwgAAAMYAAADEAAAAwgAAAMIAAADHAAAAxgAAAMYAAADFAAAAxAAAAMcAAADFAAAAxgAAAMkAAADLAAAAyAAAAMwAAADJAAAAyAAAAMgAAADLAAAAygAAAMoAAADMAAAAyAAAAMkAAADPAAAAywAAAM0AAADJAAAAzAAAAM0AAADPAAAAyQAAAMsAAADPAAAAygAAAM4AAADMAAAAygAAAMoAAADPAAAAzgAAAM4AAADNAAAAzAAAAM8AAADNAAAAzgAAANEAAADTAAAA0AAAANQAAADRAAAA0AAAANAAAADTAAAA0gAAANIAAADUAAAA0AAAANEAAADXAAAA0wAAANUAAADRAAAA1AAAANUAAADXAAAA0QAAANMAAADXAAAA0gAAANYAAADUAAAA0gAAANIAAADXAAAA1gAAANYAAADVAAAA1AAAANcAAADVAAAA1gAAANkAAADbAAAA2AAAANwAAADZAAAA2AAAANgAAADbAAAA2gAAANoAAADcAAAA2AAAANkAAADfAAAA2wAAAN0AAADZAAAA3AAAAN0AAADfAAAA2QAAANsAAADfAAAA2gAAAN4AAADcAAAA2gAAANoAAADfAAAA3gAAAN4AAADdAAAA3AAAAN8AAADdAAAA3gAAAOEAAADjAAAA4AAAAOQAAADhAAAA4AAAAOAAAADjAAAA4gAAAOIAAADkAAAA4AAAAOEAAADnAAAA4wAAAOUAAADhAAAA5AAAAOUAAADnAAAA4QAAAOMAAADnAAAA4gAAAOYAAADkAAAA4gAAAOIAAADnAAAA5gAAAOYAAADlAAAA5AAAAOcAAADlAAAA5gAAAOkAAADrAAAA6AAAAOwAAADpAAAA6AAAAOgAAADrAAAA6gAAAOoAAADsAAAA6AAAAOkAAADvAAAA6wAAAO0AAADpAAAA7AAAAO0AAADvAAAA6QAAAOsAAADvAAAA6gAAAO4AAADsAAAA6gAAAOoAAADvAAAA7gAAAO4AAADtAAAA7AAAAO8AAADtAAAA7gAAAPEAAADzAAAA8AAAAPQAAADxAAAA8AAAAPAAAADzAAAA8gAAAPIAAAD0AAAA8AAAAPEAAAD3AAAA8wAAAPUAAADxAAAA9AAAAPUAAAD3AAAA8QAAAPMAAAD3AAAA8gAAAPYAAAD0AAAA8gAAAPIAAAD3AAAA9gAAAPYAAAD1AAAA9AAAAPcAAAD1AAAA9gAAAPkAAAD7AAAA+AAAAPwAAAD5AAAA+AAAAPgAAAD7AAAA+gAAAPoAAAD8AAAA+AAAAPkAAAD/AAAA+wAAAP0AAAD5AAAA/AAAAP0AAAD/AAAA+QAAAPsAAAD/AAAA+gAAAP4AAAD8AAAA+gAAAPoAAAD/AAAA/gAAAP4AAAD9AAAA/AAAAP8AAAD9AAAA/gAAAAEBAAADAQAAAAEAAAQBAAABAQAAAAEAAAABAAADAQAAAgEAAAIBAAAEAQAAAAEAAAEBAAAHAQAAAwEAAAUBAAABAQAABAEAAAUBAAAHAQAAAQEAAAMBAAAHAQAAAgEAAAYBAAAEAQAAAgEAAAIBAAAHAQAABgEAAAYBAAAFAQAABAEAAAcBAAAFAQAABgEAAAkBAAALAQAACAEAAAwBAAAJAQAACAEAAAgBAAALAQAACgEAAAoBAAAMAQAACAEAAAkBAAAPAQAACwEAAA0BAAAJAQAADAEAAA0BAAAPAQAACQEAAAsBAAAPAQAACgEAAA4BAAAMAQAACgEAAAoBAAAPAQAADgEAAA4BAAANAQAADAEAAA8BAAANAQAADgEAABEBAAATAQAAEAEAABQBAAARAQAAEAEAABABAAATAQAAEgEAABIBAAAUAQAAEAEAABEBAAAXAQAAEwEAABUBAAARAQAAFAEAABUBAAAXAQAAEQEAABMBAAAXAQAAEgEAABYBAAAUAQAAEgEAABIBAAAXAQAAFgEAABYBAAAVAQAAFAEAABcBAAAVAQAAFgEAABkBAAAbAQAAGAEAABwBAAAZAQAAGAEAABgBAAAbAQAAGgEAABoBAAAcAQAAGAEAABkBAAAfAQAAGwEAAB0BAAAZAQAAHAEAAB0BAAAfAQAAGQEAABsBAAAfAQAAGgEAAB4BAAAcAQAAGgEAABoBAAAfAQAAHgEAAB4BAAAdAQAAHAEAAB8BAAAdAQAAHgEAACEBAAAjAQAAIAEAACQBAAAhAQAAIAEAACABAAAjAQAAIgEAACIBAAAkAQAAIAEAACEBAAAnAQAAIwEAACUBAAAhAQAAJAEAACUBAAAnAQAAIQEAACMBAAAnAQAAIgEAACYBAAAkAQAAIgEAACIBAAAnAQAAJgEAACYBAAAlAQAAJAEAACcBAAAlAQAAJgEAACkBAAArAQAAKAEAACwBAAApAQAAKAEAACgBAAArAQAAKgEAACoBAAAsAQAAKAEAACkBAAAvAQAAKwEAAC0BAAApAQAALAEAAC0BAAAvAQAAKQEAACsBAAAvAQAAKgEAAC4BAAAsAQAAKgEAACoBAAAvAQAALgEAAC4BAAAtAQAALAEAAC8BAAAtAQAALgEAADEBAAAzAQAAMAEAADQBAAAxAQAAMAEAADABAAAzAQAAMgEAADIBAAA0AQAAMAEAADEBAAA3AQAAMwEAADUBAAAxAQAANAEAADUBAAA3AQAAMQEAADMBAAA3AQAAMgEAADYBAAA0AQAAMgEAADIBAAA3AQAANgEAADYBAAA1AQAANAEAADcBAAA1AQAANgEAADkBAAA7AQAAOAEAADwBAAA5AQAAOAEAADgBAAA7AQAAOgEAADoBAAA8AQAAOAEAADkBAAA/AQAAOwEAAD0BAAA5AQAAPAEAAD0BAAA/AQAAOQEAADsBAAA/AQAAOgEAAD4BAAA8AQAAOgEAADoBAAA/AQAAPgEAAD4BAAA9AQAAPAEAAD8BAAA9AQAAPgEAAEEBAABDAQAAQAEAAEQBAABBAQAAQAEAAEABAABDAQAAQgEAAEIBAABEAQAAQAEAAEEBAABHAQAAQwEAAEUBAABBAQAARAEAAEUBAABHAQAAQQEAAEMBAABHAQAAQgEAAEYBAABEAQAAQgEAAEIBAABHAQAARgEAAEYBAABFAQAARAEAAEcBAABFAQAARgEAAEkBAABLAQAASAEAAEwBAABJAQAASAEAAEgBAABLAQAASgEAAEoBAABMAQAASAEAAEkBAABPAQAASwEAAE0BAABJAQAATAEAAE0BAABPAQAASQEAAEsBAABPAQAASgEAAE4BAABMAQAASgEAAEoBAABPAQAATgEAAE4BAABNAQAATAEAAE8BAABNAQAATgEAAFEBAABTAQAAUAEAAFQBAABRAQAAUAEAAFABAABTAQAAUgEAAFIBAABUAQAAUAEAAFEBAABXAQAAUwEAAFUBAABRAQAAVAEAAFUBAABXAQAAUQEAAFMBAABXAQAAUgEAAFYBAABUAQAAUgEAAFIBAABXAQAAVgEAAFYBAABVAQAAVAEAAFcBAABVAQAAVgEAAFkBAABbAQAAWAEAAFwBAABZAQAAWAEAAFgBAABbAQAAWgEAAFoBAABcAQAAWAEAAFkBAABfAQAAWwEAAF0BAABZAQAAXAEAAF0BAABfAQAAWQEAAFsBAABfAQAAWgEAAF4BAABcAQAAWgEAAFoBAABfAQAAXgEAAF4BAABdAQAAXAEAAF8BAABdAQAAXgEAAGEBAABjAQAAYAEAAGQBAABhAQAAYAEAAGABAABjAQAAYgEAAGIBAABkAQAAYAEAAGEBAABnAQAAYwEAAGUBAABhAQAAZAEAAGUBAABnAQAAYQEAAGMBAABnAQAAYgEAAGYBAABkAQAAYgEAAGIBAABnAQAAZgEAAGYBAABlAQAAZAEAAGcBAABlAQAAZgEAAGkBAABrAQAAaAEAAGwBAABpAQAAaAEAAGgBAABrAQAAagEAAGoBAABsAQAAaAEAAGkBAABvAQAAawEAAG0BAABpAQAAbAEAAG0BAABvAQAAaQEAAGsBAABvAQAAagEAAG4BAABsAQAAagEAAGoBAABvAQAAbgEAAG4BAABtAQAAbAEAAG8BAABtAQAAbgEAAHEBAABzAQAAcAEAAHQBAABxAQAAcAEAAHABAABzAQAAcgEAAHIBAAB0AQAAcAEAAHEBAAB3AQAAcwEAAHUBAABxAQAAdAEAAHUBAAB3AQAAcQEAAHMBAAB3AQAAcgEAAHYBAAB0AQAAcgEAAHIBAAB3AQAAdgEAAHYBAAB1AQAAdAEAAHcBAAB1AQAAdgEAAHkBAAB7AQAAeAEAAHwBAAB5AQAAeAEAAHgBAAB7AQAAegEAAHoBAAB8AQAAeAEAAHkBAAB/AQAAewEAAH0BAAB5AQAAfAEAAH0BAAB/AQAAeQEAAHsBAAB/AQAAegEAAH4BAAB8AQAAegEAAHoBAAB/AQAAfgEAAH4BAAB9AQAAfAEAAH8BAAB9AQAAfgEAAIEBAACDAQAAgAEAAIQBAACBAQAAgAEAAIABAACDAQAAggEAAIIBAACEAQAAgAEAAIEBAACHAQAAgwEAAIUBAACBAQAAhAEAAIUBAACHAQAAgQEAAIMBAACHAQAAggEAAIYBAACEAQAAggEAAIIBAACHAQAAhgEAAIYBAACFAQAAhAEAAIcBAACFAQAAhgEAAIkBAACLAQAAiAEAAIwBAACJAQAAiAEAAIgBAACLAQAAigEAAIoBAACMAQAAiAEAAIkBAACPAQAAiwEAAI0BAACJAQAAjAEAAI0BAACPAQAAiQEAAIsBAACPAQAAigEAAI4BAACMAQAAigEAAIoBAACPAQAAjgEAAI4BAACNAQAAjAEAAI8BAACNAQAAjgEAAJEBAACTAQAAkAEAAJQBAACRAQAAkAEAAJABAACTAQAAkgEAAJIBAACUAQAAkAEAAJEBAACXAQAAkwEAAJUBAACRAQAAlAEAAJUBAACXAQAAkQEAAJMBAACXAQAAkgEAAJYBAACUAQAAkgEAAJIBAACXAQAAlgEAAJYBAACVAQAAlAEAAJcBAACVAQAAlgEAAJkBAACbAQAAmAEAAJwBAACZAQAAmAEAAJgBAACbAQAAmgEAAJoBAACcAQAAmAEAAJkBAACfAQAAmwEAAJ0BAACZAQAAnAEAAJ0BAACfAQAAmQEAAJsBAACfAQAAmgEAAJ4BAACcAQAAmgEAAJoBAACfAQAAngEAAJ4BAACdAQAAnAEAAJ8BAACdAQAAngEAAKEBAACjAQAAoAEAAKQBAAChAQAAoAEAAKABAACjAQAAogEAAKIBAACkAQAAoAEAAKEBAACnAQAAowEAAKUBAAChAQAApAEAAKUBAACnAQAAoQEAAKMBAACnAQAAogEAAKYBAACkAQAAogEAAKIBAACnAQAApgEAAKYBAAClAQAApAEAAKcBAAClAQAApgEAAKkBAACrAQAAqAEAAKwBAACpAQAAqAEAAKgBAACrAQAAqgEAAKoBAACsAQAAqAEAAKkBAACvAQAAqwEAAK0BAACpAQAArAEAAK0BAACvAQAAqQEAAKsBAACvAQAAqgEAAK4BAACsAQAAqgEAAKoBAACvAQAArgEAAK4BAACtAQAArAEAAK8BAACtAQAArgEAALEBAACzAQAAsAEAALQBAACxAQAAsAEAALABAACzAQAAsgEAALIBAAC0AQAAsAEAALEBAAC3AQAAswEAALUBAACxAQAAtAEAALUBAAC3AQAAsQEAALMBAAC3AQAAsgEAALYBAAC0AQAAsgEAALIBAAC3AQAAtgEAALYBAAC1AQAAtAEAALcBAAC1AQAAtgEAALkBAAC7AQAAuAEAALwBAAC5AQAAuAEAALgBAAC7AQAAugEAALoBAAC8AQAAuAEAALkBAAC/AQAAuwEAAL0BAAC5AQAAvAEAAL0BAAC/AQAAuQEAALsBAAC/AQAAugEAAL4BAAC8AQAAugEAALoBAAC/AQAAvgEAAL4BAAC9AQAAvAEAAL8BAAC9AQAAvgEAAMEBAADDAQAAwAEAAMQBAADBAQAAwAEAAMABAADDAQAAwgEAAMIBAADEAQAAwAEAAMEBAADHAQAAwwEAAMUBAADBAQAAxAEAAMUBAADHAQAAwQEAAMMBAADHAQAAwgEAAMYBAADEAQAAwgEAAMIBAADHAQAAxgEAAMYBAADFAQAAxAEAAMcBAADFAQAAxgEAAMkBAADLAQAAyAEAAMwBAADJAQAAyAEAAMgBAADLAQAAygEAAMoBAADMAQAAyAEAAMkBAADPAQAAywEAAM0BAADJAQAAzAEAAM0BAADPAQAAyQEAAMsBAADPAQAAygEAAM4BAADMAQAAygEAAMoBAADPAQAAzgEAAM4BAADNAQAAzAEAAM8BAADNAQAAzgEAANEBAADTAQAA0AEAANQBAADRAQAA0AEAANABAADTAQAA0gEAANIBAADUAQAA0AEAANEBAADXAQAA0wEAANUBAADRAQAA1AEAANUBAADXAQAA0QEAANMBAADXAQAA0gEAANYBAADUAQAA0gEAANIBAADXAQAA1gEAANYBAADVAQAA1AEAANcBAADVAQAA1gEAANkBAADbAQAA2AEAANwBAADZAQAA2AEAANgBAADbAQAA2gEAANoBAADcAQAA2AEAANkBAADfAQAA2wEAAN0BAADZAQAA3AEAAN0BAADfAQAA2QEAANsBAADfAQAA2gEAAN4BAADcAQAA2gEAANoBAADfAQAA3gEAAN4BAADdAQAA3AEAAN8BAADdAQAA3gEAAOEBAADjAQAA4AEAAOQBAADhAQAA4AEAAOABAADjAQAA4gEAAOIBAADkAQAA4AEAAOEBAADnAQAA4wEAAOUBAADhAQAA5AEAAOUBAADnAQAA4QEAAOMBAADnAQAA4gEAAOYBAADkAQAA4gEAAOIBAADnAQAA5gEAAOYBAADlAQAA5AEAAOcBAADlAQAA5gEAAOkBAADrAQAA6AEAAOwBAADpAQAA6AEAAOgBAADrAQAA6gEAAOoBAADsAQAA6AEAAOkBAADvAQAA6wEAAO0BAADpAQAA7AEAAO0BAADvAQAA6QEAAOsBAADvAQAA6gEAAO4BAADsAQAA6gEAAOoBAADvAQAA7gEAAO4BAADtAQAA7AEAAO8BAADtAQAA7gEAAPEBAADzAQAA8AEAAPQBAADxAQAA8AEAAPABAADzAQAA8gEAAPIBAAD0AQAA8AEAAPEBAAD3AQAA8wEAAPUBAADxAQAA9AEAAPUBAAD3AQAA8QEAAPMBAAD3AQAA8gEAAPYBAAD0AQAA8gEAAPIBAAD3AQAA9gEAAPYBAAD1AQAA9AEAAPcBAAD1AQAA9gEAAPkBAAD7AQAA+AEAAPwBAAD5AQAA+AEAAPgBAAD7AQAA+gEAAPoBAAD8AQAA+AEAAPkBAAD/AQAA+wEAAP0BAAD5AQAA/AEAAP0BAAD/AQAA+QEAAPsBAAD/AQAA+gEAAP4BAAD8AQAA+gEAAPoBAAD/AQAA/gEAAP4BAAD9AQAA/AEAAP8BAAD9AQAA/gEAAAECAAADAgAAAAIAAAQCAAABAgAAAAIAAAACAAADAgAAAgIAAAICAAAEAgAAAAIAAAECAAAHAgAAAwIAAAUCAAABAgAABAIAAAUCAAAHAgAAAQIAAAMCAAAHAgAAAgIAAAYCAAAEAgAAAgIAAAICAAAHAgAABgIAAAYCAAAFAgAABAIAAAcCAAAFAgAABgIAAAkCAAALAgAACAIAAAwCAAAJAgAACAIAAAgCAAALAgAACgIAAAoCAAAMAgAACAIAAAkCAAAPAgAACwIAAA0CAAAJAgAADAIAAA0CAAAPAgAACQIAAAsCAAAPAgAACgIAAA4CAAAMAgAACgIAAAoCAAAPAgAADgIAAA4CAAANAgAADAIAAA8CAAANAgAADgIAABECAAATAgAAEAIAABQCAAARAgAAEAIAABACAAATAgAAEgIAABICAAAUAgAAEAIAABECAAAXAgAAEwIAABUCAAARAgAAFAIAABUCAAAXAgAAEQIAABMCAAAXAgAAEgIAABYCAAAUAgAAEgIAABICAAAXAgAAFgIAABYCAAAVAgAAFAIAABcCAAAVAgAAFgIAABkCAAAbAgAAGAIAABwCAAAZAgAAGAIAABgCAAAbAgAAGgIAABoCAAAcAgAAGAIAABkCAAAfAgAAGwIAAB0CAAAZAgAAHAIAAB0CAAAfAgAAGQIAABsCAAAfAgAAGgIAAB4CAAAcAgAAGgIAABoCAAAfAgAAHgIAAB4CAAAdAgAAHAIAAB8CAAAdAgAAHgIAACECAAAjAgAAIAIAACQCAAAhAgAAIAIAACACAAAjAgAAIgIAACICAAAkAgAAIAIAACECAAAnAgAAIwIAACUCAAAhAgAAJAIAACUCAAAnAgAAIQIAACMCAAAnAgAAIgIAACYCAAAkAgAAIgIAACICAAAnAgAAJgIAACYCAAAlAgAAJAIAACcCAAAlAgAAJgIAACkCAAArAgAAKAIAACwCAAApAgAAKAIAACgCAAArAgAAKgIAACoCAAAsAgAAKAIAACkCAAAvAgAAKwIAAC0CAAApAgAALAIAAC0CAAAvAgAAKQIAACsCAAAvAgAAKgIAAC4CAAAsAgAAKgIAACoCAAAvAgAALgIAAC4CAAAtAgAALAIAAC8CAAAtAgAALgIAADECAAAzAgAAMAIAADQCAAAxAgAAMAIAADACAAAzAgAAMgIAADICAAA0AgAAMAIAADECAAA3AgAAMwIAADUCAAAxAgAANAIAADUCAAA3AgAAMQIAADMCAAA3AgAAMgIAADYCAAA0AgAAMgIAADICAAA3AgAANgIAADYCAAA1AgAANAIAADcCAAA1AgAANgIAADkCAAA7AgAAOAIAADwCAAA5AgAAOAIAADgCAAA7AgAAOgIAADoCAAA8AgAAOAIAADkCAAA/AgAAOwIAAD0CAAA5AgAAPAIAAD0CAAA/AgAAOQIAADsCAAA/AgAAOgIAAD4CAAA8AgAAOgIAADoCAAA/AgAAPgIAAD4CAAA9AgAAPAIAAD8CAAA9AgAAPgIAAEECAABDAgAAQAIAAEQCAABBAgAAQAIAAEACAABDAgAAQgIAAEICAABEAgAAQAIAAEECAABHAgAAQwIAAEUCAABBAgAARAIAAEUCAABHAgAAQQIAAEMCAABHAgAAQgIAAEYCAABEAgAAQgIAAEICAABHAgAARgIAAEYCAABFAgAARAIAAEcCAABFAgAARgIAAEkCAABLAgAASAIAAEwCAABJAgAASAIAAEgCAABLAgAASgIAAEoCAABMAgAASAIAAEkCAABPAgAASwIAAE0CAABJAgAATAIAAE0CAABPAgAASQIAAEsCAABPAgAASgIAAE4CAABMAgAASgIAAEoCAABPAgAATgIAAE4CAABNAgAATAIAAE8CAABNAgAATgIAAFECAABTAgAAUAIAAFQCAABRAgAAUAIAAFACAABTAgAAUgIAAFICAABUAgAAUAIAAFECAABXAgAAUwIAAFUCAABRAgAAVAIAAFUCAABXAgAAUQIAAFMCAABXAgAAUgIAAFYCAABUAgAAUgIAAFICAABXAgAAVgIAAFYCAABVAgAAVAIAAFcCAABVAgAAVgIAAFkCAABbAgAAWAIAAFwCAABZAgAAWAIAAFgCAABbAgAAWgIAAFoCAABcAgAAWAIAAFkCAABfAgAAWwIAAF0CAABZAgAAXAIAAF0CAABfAgAAWQIAAFsCAABfAgAAWgIAAF4CAABcAgAAWgIAAFoCAABfAgAAXgIAAF4CAABdAgAAXAIAAF8CAABdAgAAXgIAAGECAABjAgAAYAIAAGQCAABhAgAAYAIAAGACAABjAgAAYgIAAGICAABkAgAAYAIAAGECAABnAgAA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zcxMvZqZ0cCPwvU9MzNzv5qZ0cCPwvU9zcxMvZqZ0cBHAuk/MzNzv5qZ0cBHAuk/zcxMvWZmzsCPwvU9MzNzv2ZmzsCPwvU9zcxMvWZmzsBJ4bM/MzNzv2ZmzsBJ4bM/zcxMvZqZscCPwvU9MzNzv5qZscCPwvU9zcxMvZqZscBJ4bM/MzNzv5qZscBJ4bM/zcxMvWZmrsCPwvU9MzNzv2ZmrsCPwvU9zcxMvWZmrsCxeY4/MzNzv2ZmrsCxeY4/zcxMvZqZkcCPwvU9MzNzv5qZkcCPwvU9zcxMvZqZkcCxeY4/MzNzv5qZkcCxeY4/zcxMvWZmjsCPwvU9MzNzv2ZmjsCPwvU9zcxMvWZmjsDsroI/MzNzv2ZmjsDsroI/zcxMvTMzY8CPwvU9MzNzvzMzY8CPwvU9zcxMvTMzY8DsroI/MzNzvzMzY8DsroI/zcxMvc3MXMCPwvU9MzNzv83MXMCPwvU9zcxMvc3MXMAFn5M/MzNzv83MXMAFn5M/zcxMvTMzI8CPwvU9MzNzvzMzI8CPwvU9zcxMvTMzI8AFn5M/MzNzvzMzI8AFn5M/zcxMvc3MHMCPwvU9MzNzv83MHMCPwvU9zcxMvc3MHMCwz7w/MzNzv83MHMCwz7w/zcxMvWZmxr+PwvU9MzNzv2Zmxr+PwvU9zcxMvWZmxr+wz7w/MzNzv2Zmxr+wz7w/zcxMvTMzI0CPwvU9MzNzvzMzI0CPwvU9zcxMvTMzI0CRKyZAMzNzvzMzI0CRKyZAzcxMvc3MXECPwvU9MzNzv83MXECPwvU9zcxMvc3MXECRKyZAMzNzv83MXECRKyZAzcxMvZqZkUCPwvU9MzNzv5qZkUCPwvU9zcxMvZqZkUAztO0/MzNzv5qZkUAztO0/zcxMvWZmrkCPwvU9MzNzv2ZmrkCPwvU9zcxMvWZmrkAztO0/MzNzv2ZmrkAztO0/zcxMvWZmrsCPwvU9zcxMPWZmrsCPwvU9MzNzP2ZmrsCNxYI/zcxMPWZmrsCNxYI/MzNzP5qZkcCPwvU9zcxMPZqZkcCPwvU9MzNzP5qZkcCNxYI/zcxMPZqZkcCNxYI/MzNzP2ZmjsCPwvU9zcxMPWZmjsCPwvU9MzNzP2ZmjsAfwY0/zcxMPWZmjsAfwY0/MzNzPzMzY8CPwvU9zcxMPTMzY8CPwvU9MzNzPzMzY8AfwY0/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',cam:'-14deg 50deg 36m'};
+const CAM0='-20deg 60deg auto';
+const camFor=p=>{const c=(p&&p.cam)||CAM0,m=c.match(/^(\S+) (\S+) ([\d.]+)m$/),w=$('vf').clientWidth;return m&&w<700?`${m[1]} ${m[2]} ${(+m[3]*Math.min(1.8,700/w*.9)).toFixed(1)}m`:c};
+const V3=[DEMO,...P];let v3cur='optik',mvReady=false;
+function v3list(){$('vlist').innerHTML=V3.map(p=>`<li><button type="button" data-v="${p.id}" aria-current="${p.id===v3cur}">${p.img?`<img class="th" src="img/${p.img[0]}" alt="" loading="lazy">`:'<span class="th mk"><span></span></span>'}<span><b>${esc(p.t)}</b><small>${esc(p.k)}</small></span><span class="tag${p.m3d||p.web3d?' on':''}">${p.m3d||p.web3d?'3D':'Soon'}</span></button></li>`).join('')}
+function v3show(id){const p=V3.find(x=>x.id===id);if(!p)return;v3cur=id;v3list();const mv=$('mv'),fg=$('vf').querySelector('.fg');
+ $('vlab').innerHTML=`<i aria-hidden="true"></i>${esc(p.t)}`;folderShape(fg);
+ const fr=$('vfr'),web=!!p.web3d;$('vf').classList.toggle('web',web);fr.hidden=!web;$('vopen').hidden=!web;$('vcov').hidden=!web;
+ if(web){mv.hidden=true;$('soon').hidden=true;$('vf').classList.remove('nomodel');$('vopen').href=p.web3d;if(mvReady&&fr.getAttribute('src')!==p.web3d)fr.src=p.web3d;return}
+ if(fr.getAttribute('src'))fr.removeAttribute('src');
+ $('vf').classList.toggle('nomodel',!p.m3d);if(p.m3d){$('soon').hidden=true;mv.hidden=false;mv.cameraOrbit=camFor(p);mv.fieldOfView='26deg';mv.alt=`Interactive 3D model of ${p.t}`;if(mvReady&&mv.getAttribute('src')!==p.m3d){$('vprog').hidden=false;$('vprog').style.transform='scaleX(0)';mv.src=p.m3d}else if(!mvReady)mv.dataset.src=p.m3d}
+ else{mv.hidden=true;$('soon').hidden=false;$('soonImg').src=`img/${p.img[0]}`;$('soonT').textContent=p.t}}
+function v3init(){const mv=$('mv'),vf=$('vf');folderShape(vf.querySelector('.fg'));fro.observe(vf.querySelector('.fg'));v3list();
+ $('vlist').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)v3show(b.dataset.v)});
+ const load=()=>{if(mvReady)return;mvReady=true;{const p=V3.find(x=>x.id===v3cur);if(p&&p.web3d)$('vfr').src=p.web3d}import('./vendor/model-viewer.min.js').then(()=>{const p=V3.find(x=>x.id===v3cur);if(p&&p.m3d)mv.src=p.m3d;if(mv.canActivateAR)$('var').hidden=false}).catch(()=>{$('vhint').textContent='3D viewer could not load'})};
+ const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();load()}},{rootMargin:'700px 0px'});io.observe(vf);
+ mv.addEventListener('progress',e=>{const t=e.detail.totalProgress;$('vprog').style.transform=`scaleX(${t})`;if(t>=1)setTimeout(()=>{$('vprog').hidden=true},300)});
+ mv.addEventListener('load',()=>{$('vprog').hidden=true;if(mv.canActivateAR)$('var').hidden=false;});
+ mv.addEventListener('error',()=>{$('vhint').classList.remove('off');$('vhint').textContent='This model could not be loaded'});
+ mv.addEventListener('camera-change',e=>{if(e.detail.source==='user-interaction')$('vhint').classList.add('off')});
+ if(reduce){mv.removeAttribute('auto-rotate');$('vrot').setAttribute('aria-pressed','false')}
+ const zoom=f=>{if(!mv.getCameraOrbit)return;const o=mv.getCameraOrbit();mv.cameraOrbit=`${o.theta}rad ${o.phi}rad ${Math.max(.5,o.radius*f)}m`};
+ $('vzi').addEventListener('click',()=>zoom(.8));$('vzo').addEventListener('click',()=>zoom(1.25));
+ $('vrot').addEventListener('click',()=>{mv.autoRotate=!mv.autoRotate;$('vrot').setAttribute('aria-pressed',String(mv.autoRotate))});
+ $('vrst').addEventListener('click',()=>{const p=V3.find(x=>x.id===v3cur);mv.cameraOrbit=camFor(p);mv.fieldOfView='26deg';mv.cameraTarget='auto auto auto';if(mv.resetTurntableRotation)mv.resetTurntableRotation()});
+ $('vfs').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await vf.requestFullscreen()}catch(err){$('vhint').classList.remove('off');$('vhint').textContent='Full screen is not available here'}});
+ document.addEventListener('fullscreenchange',()=>{const on=document.fullscreenElement===vf;mv.toggleAttribute('disable-zoom',!on);setTimeout(()=>folderShape(vf.querySelector('.fg')),60)});
+ $('var').addEventListener('click',()=>{if(mv.activateAR)mv.activateAR()});
+ $('vcov').addEventListener('click',()=>{$('vcov').hidden=true;$('vfr').focus()});
+ vf.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!$('vfr').hidden)$('vcov').hidden=false});
+ v3show(v3cur)}
+
+/* contact: the YF logo as pixels that drift away from the pointer */
+function logoField(){const cv=$('lg'),g=cv.getContext('2d');let W,H,s,dpr,pts=[],mx=-999,my=-999,vis=false,run=false;
+ function lay(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);s=Math.min(W/21.4,H/10.2);const ox=(W-21*s)/2,oy=(H-10*s)/2;pts=LC.map(([i,j])=>({hx:ox+i*s,hy:oy+j*s,x:ox+i*s,y:oy+j*s}));draw()}
+ function draw(){g.clearRect(0,0,W,H);g.fillStyle=css(cv,'color');const r=s*.3,p=Math.max(1,s*.04);for(const q of pts){g.beginPath();if(g.roundRect)g.roundRect(q.x+p,q.y+p,s-2*p,s-2*p,r);else g.rect(q.x+p,q.y+p,s-2*p,s-2*p);g.fill()}}
+ function tick(){let m=0;const R=s*3.4;for(const q of pts){let tx=q.hx,ty=q.hy;const dx=q.hx+s/2-mx,dy=q.hy+s/2-my,d=Math.hypot(dx,dy);if(d<R&&d>0){const f=(R-d)/R;tx+=dx/d*f*f*s*2.2;ty+=dy/d*f*f*s*2.2}q.x+=(tx-q.x)*.14;q.y+=(ty-q.y)*.14;m+=Math.abs(tx-q.x)+Math.abs(ty-q.y)}
+  draw();if(vis&&(m>.3||mx>-900))requestAnimationFrame(tick);else run=false}
+ const kick=()=>{if(!run&&!reduce&&vis){run=true;requestAnimationFrame(tick)}};
+ new ResizeObserver(lay).observe(cv);new IntersectionObserver(es=>{vis=es[0].isIntersecting;kick()}).observe(cv);
+ cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;kick()});cv.addEventListener('pointerleave',()=>{mx=my=-999;kick()});}
+
+/* parallax for the mosaic behind the glass figures */
+const fbg=$('fbg');let pq=false;addEventListener('scroll',()=>{if(pq||reduce)return;pq=true;requestAnimationFrame(()=>{pq=false;const r=fbg.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)fbg.style.setProperty('--py',(r.top*-.12).toFixed(1)+'px')})},{passive:true});
+
 $('tools').innerHTML=T.map(([a,b])=>`<li>${esc(a)}<span>${esc(b)}</span></li>`).join('');
 $('tl').innerHTML=X.map(([d,r,o,x])=>`<li><time>${esc(d)}</time><div><b>${esc(r)}</b> · ${esc(o)}<p>${esc(x)}</p></div></li>`).join('');
 $('aw').innerHTML=A.map(([a,b])=>`<li><b>${esc(a)}</b>${esc(b)}</li>`).join('');
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('myafa8@gmail.com');$('copied').textContent='Copied';}catch(err){$('copied').textContent='Select the address to copy it';}});
-draw();
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('myafa8@gmail.com');$('copied').textContent='Copied'}catch(err){$('copied').textContent='Select the address to copy it'}});
+
+drawGrid();ring();logoField();v3init();
+loader(()=>{document.body.classList.add('go');watch(document)});
 }
 </script>
 </body>
