@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Micro House with RUSPIN · Interactive 3D</title>
+<meta name="description" content="Micro House with RUSPIN, Brebes: an interactive 3D model of a two-storey prefab micro house, with exploded view, plans, zoning and D5 renders.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Same viewer system as the Optik Seis project (portfolio series): frosted white panels, one blue accent,
+   Inter Tight titles, Inter text. Analysis left, inspector right, card bottom-left, tools right. */
+:root{color-scheme:light dark;--blue:#1f2dff;--blue2:#0b17a8;--bg:light-dark(#e9ecf1,#0f1218);--panel:light-dark(rgba(255,255,255,.88),rgba(19,22,30,.88));--solid:light-dark(#fff,#161a23);--ink:light-dark(#10131b,#eef0f6);--ink2:light-dark(#5a6070,#a3a9b8);--line:light-dark(rgba(16,19,27,.11),rgba(255,255,255,.12));--chip:light-dark(#f1f3f7,#222735);--on:light-dark(#10131b,#eef0f6);--onink:light-dark(#fff,#10131b);--shadow:0 10px 30px light-dark(rgba(20,28,60,.14),rgba(0,0,0,.4))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;margin:0;line-height:1.1;text-wrap:balance}
+.glass{background:var(--panel);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.pin{position:absolute;left:0;top:0;transform:translate(-50%,-50%);pointer-events:auto;width:28px;height:28px;border-radius:50%;border:2px solid #fff;background:var(--blue);color:#fff;font:600 12px/24px Inter,sans-serif;text-align:center;box-shadow:0 2px 10px rgba(10,20,120,.45);transition:transform .15s,opacity .2s;padding:0}
+.pin:hover,.pin[aria-pressed=true]{transform:translate(-50%,-50%) scale(1.18);background:#fff;color:var(--blue);border-color:var(--blue)}
+.pin.dim{opacity:.35}
+.ztag{position:absolute;left:0;top:0;transform:translate(-50%,-50%);font:600 12px/1.2 Inter,sans-serif;color:#10131b;background:rgba(255,255,255,.92);border-radius:6px;padding:3px 7px;white-space:nowrap;box-shadow:0 1px 6px rgba(0,0,0,.15);pointer-events:auto;border:0;cursor:pointer}
+.ztag small{display:block;font-weight:500;color:#5a6070;font-size:11px}
+.dimtag{position:absolute;left:0;top:0;transform:translate(-50%,-50%);font:600 12px Inter,sans-serif;color:#fff;background:#10131b;border-radius:5px;padding:2px 6px;white-space:nowrap}
+body.plan .ztag{background:#fff;color:#1d2b8f;border:1px solid #c7cfee;box-shadow:none}body.plan .ztag small{color:#5b67a8}
+body.plan .dimtag{background:#2f43d6}
+.layertag{position:absolute;left:0;top:0;transform:translate(0,-50%);font:600 13px "Inter Tight",sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 9px;white-space:nowrap}
+.layertag i{font-style:normal;color:var(--blue);margin-right:6px}
+</style>
+<canvas id="cv" tabindex="0" aria-label="Interactive 3D model of the Micro House with RUSPIN"></canvas>
+<div id="labels" aria-hidden="false"></div>
+
+<style>
+#top{position:fixed;top:12px;left:12px;right:12px;display:flex;gap:10px;align-items:flex-start;pointer-events:none;z-index:5}
+#top>*{pointer-events:auto}
+#brand{padding:9px 14px;display:flex;gap:10px;align-items:center;flex:none}
+#brand svg{flex:none}
+#brand h1{font-size:17px;letter-spacing:-.01em}
+#brand p{margin:0;font-size:12px;color:var(--ink2)}
+.nav{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--solid);flex:none}
+.nav:disabled{opacity:.35;cursor:default}
+#topr{display:flex;gap:8px;flex:none;margin-left:auto}
+.sq{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;padding:0;font-weight:700;font-size:12px}
+</style>
+<header id="top">
+  <div id="brand" class="glass">
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 7.5 13 3.5l9 4" fill="none" stroke="#1f2dff" stroke-width="2.6" stroke-linejoin="round"/><rect x="5.5" y="9" width="12" height="7" fill="none" stroke="#1f2dff" stroke-width="2.6"/><rect x="5.5" y="16" width="12" height="7" fill="none" stroke="#1f2dff" stroke-width="2.6"/><path d="M19.5 23 22.5 12" stroke="#1f2dff" stroke-width="2.2"/></svg>
+    <div><h1>Micro House</h1><p id="brandSub">RUSPIN prefab micro housing · Brebes, Central Java</p></div>
+  </div>
+  <div id="topr">
+    <button class="glass sq" id="lang" type="button" aria-label="Bahasa Indonesia">ID</button>
+    <button class="glass sq" id="full" type="button" aria-label="Full screen"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7V2h5M11 2h5v5M16 11v5h-5M7 16H2v-5"/></svg></button>
+  </div>
+</header>
+
+<style>
+#left{position:fixed;left:12px;top:78px;bottom:12px;width:330px;display:flex;flex-direction:column;z-index:4;transition:transform .3s}
+#left.hide{transform:translateX(calc(-100% - 16px))}
+.phead{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 8px}
+.phead h2{font-size:15px}
+.x{border:0;background:transparent;width:32px;height:32px;border-radius:8px;color:var(--ink2)}
+.x:hover{background:var(--chip)}
+#acc{overflow-y:auto;padding:0 8px 10px;flex:1;scrollbar-width:thin}
+details{border-top:1px solid var(--line)}
+details:first-child{border-top:0}
+summary{list-style:none;cursor:pointer;padding:11px 8px;display:flex;justify-content:space-between;align-items:center;font-weight:600;border-radius:8px}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:var(--chip)}
+summary small{font-weight:500;color:var(--ink2);font-size:12px}
+summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--ink2);border-bottom:2px solid var(--ink2);transform:rotate(45deg);margin:0 4px 4px 8px;transition:transform .2s;flex:none}
+details[open] summary::after{transform:rotate(225deg);margin-top:6px}
+.sec{padding:2px 8px 12px}
+.sec p{margin:0 0 10px;color:var(--ink2)}
+.sec p b{color:var(--ink)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 10px}
+.kv div{background:var(--chip);border-radius:9px;padding:8px 10px}
+.kv b{display:block;font:600 17px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.kv span{font-size:11.5px;color:var(--ink2)}
+.row{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;background:transparent;padding:8px;border-radius:9px}
+.row:hover,.row[aria-pressed=true]{background:var(--chip)}
+.row .sw{width:34px;height:34px;border-radius:50%;flex:none;border:1px solid var(--line)}
+.row b{display:block;font-weight:600}
+.row span{display:block;color:var(--ink2);font-size:12.5px}
+.zbar{height:6px;border-radius:3px;background:var(--line);margin-top:5px;overflow:hidden}
+.zbar i{display:block;height:100%;border-radius:3px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:auto;font-weight:600;font-size:12.5px;padding-left:6px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.gal button{border:0;padding:0;border-radius:9px;overflow:hidden;position:relative;aspect-ratio:4/3;background:var(--chip)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal span{position:absolute;left:0;right:0;bottom:0;padding:14px 7px 5px;font-size:11.5px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65));text-align:left}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:9px;padding:5px 0;color:var(--ink2)}
+.steps li::before{content:counter(s);flex:none;width:20px;height:20px;border-radius:50%;background:var(--blue);color:#fff;font:600 11px/20px Inter;text-align:center}
+.btn{border:1px solid var(--line);background:var(--solid);border-radius:9px;padding:8px 12px;font-weight:600;min-height:38px}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+.lvh{font:600 12px Inter,sans-serif;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em;padding:8px 8px 2px}
+.lvh small{font-weight:500;text-transform:none;letter-spacing:0}
+.legend{display:flex;gap:12px;flex-wrap:wrap;padding:8px 8px 6px;font-size:12px;color:var(--ink2)}
+.legend span{display:flex;gap:5px;align-items:center}.legend i{width:11px;height:11px;border-radius:3px;display:block}
+.planthumb{display:block;width:100%;border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden;background:#fff;margin:0 0 8px;cursor:zoom-in}
+.planthumb img{width:100%;display:block}
+.chip[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
+</style>
+<aside id="left" class="glass" aria-label="Analysis">
+  <div class="phead"><h2 data-t="analysis">Analysis</h2><button class="x" id="leftClose" type="button" aria-label="Hide panel">✕</button></div>
+  <div id="acc"></div>
+</aside>
+<button id="leftOpen" class="glass sq" type="button" aria-label="Show analysis panel" style="position:fixed;left:12px;top:78px;z-index:3"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h12M3 9h12M3 14h12"/></svg></button>
+
+<style>
+#right{position:fixed;right:66px;top:78px;width:300px;max-height:calc(100% - 100px);display:flex;flex-direction:column;z-index:4;transition:transform .3s}
+#right.hide{transform:translateX(calc(100% + 80px))}
+.tabs{display:flex;gap:4px;padding:8px 8px 0}
+.tabs button{flex:1;border:0;background:transparent;border-radius:8px;padding:8px 4px;font-weight:600;color:var(--ink2);font-size:13px}
+.tabs button[aria-selected=true]{background:var(--chip);color:var(--ink)}
+#rbody{overflow-y:auto;padding:10px 14px 14px;scrollbar-width:thin}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.tg:last-child{border-bottom:0}
+.sw2{appearance:none;width:38px;height:22px;border-radius:11px;background:var(--line);position:relative;flex:none;cursor:pointer;transition:background .2s;margin:0}
+.sw2::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.sw2:checked{background:var(--blue)}.sw2:checked::after{transform:translateX(16px)}
+input[type=range]{width:100%;accent-color:var(--blue);height:28px}
+.el h3{font-size:19px;margin:2px 0 6px}
+.el .z{font-size:12px;color:var(--blue);font-weight:600}
+.el p{margin:0 0 10px;color:var(--ink2)}
+.facts{display:grid;gap:6px;margin:0 0 10px}
+.facts div{display:flex;justify-content:space-between;gap:8px;background:var(--chip);border-radius:8px;padding:7px 9px;font-size:13px}
+.facts span{color:var(--ink2)}.facts b{font-variant-numeric:tabular-nums;text-align:right}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.chip{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 4px;background:var(--solid);font-size:12.5px;font-weight:600}
+.chip i{width:20px;height:20px;border-radius:50%;display:block}
+.thumb{width:100%;border-radius:10px;display:block;margin:0 0 10px;cursor:zoom-in}
+.note{font-size:12.5px;color:var(--ink2);margin:0 0 8px}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}.seg button{flex:1;border:0;background:var(--solid);padding:7px 6px;font-weight:600;font-size:12.5px}.seg button[aria-pressed=true]{background:var(--on);color:var(--onink)}
+.d5{font:12px/1.45 ui-monospace,Consolas,monospace;color:var(--ink2);background:var(--chip);border-radius:8px;padding:7px 9px;margin:0 0 10px;overflow-wrap:anywhere}
+</style>
+<aside id="right" class="glass" aria-label="Inspector and layers">
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tabSum" aria-selected="true" data-t="tSummary">Summary</button>
+    <button role="tab" id="tabEl" aria-selected="false" data-t="tElement">Element</button>
+    <button role="tab" id="tabLay" aria-selected="false" data-t="layers">Layers</button>
+    <button class="x" id="rightClose" type="button" aria-label="Hide panel" style="flex:none">✕</button>
+  </div>
+  <div id="rbody"></div>
+</aside>
+
+<style>
+#tools{position:fixed;right:12px;top:78px;display:flex;flex-direction:column;gap:6px;padding:6px;z-index:5}
+#tools button{width:42px;height:42px;border-radius:10px;border:0;background:transparent;display:grid;place-items:center;position:relative;color:var(--ink);padding:0}
+#tools button:hover{background:var(--chip)}
+#tools button[aria-pressed=true]{background:var(--on);color:var(--onink)}
+#tools button span{position:absolute;right:50px;top:50%;transform:translateY(-50%);background:var(--on);color:var(--onink);font-size:12px;font-weight:600;padding:4px 8px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+#tools button:hover span,#tools button:focus-visible span{opacity:1}
+#tools hr{border:0;border-top:1px solid var(--line);margin:2px 4px}
+</style>
+<div id="tools" class="glass" role="toolbar" aria-label="View tools"></div>
+
+<style>
+#card{position:fixed;left:354px;bottom:12px;width:clamp(240px,calc(100vw - 740px),380px);padding:14px 16px;z-index:4;transition:left .3s}
+body.lefthid #card{left:12px;width:clamp(240px,calc(100vw - 400px),380px)}
+#card .n{font-size:12px;color:var(--ink2);font-weight:600}
+#card h2{font-size:22px;margin:3px 0 6px}
+#card p{margin:0;color:var(--ink2)}
+#card .nx{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px;color:var(--ink2)}
+#card .nx b{color:var(--ink)}
+#card .vbtns{display:flex;gap:0;margin-top:12px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#card .vbtns button{flex:1;border:0;background:var(--solid);padding:8px 4px;font-weight:600;font-size:12.5px;border-left:1px solid var(--line)}
+#card .vbtns button:first-child{border-left:0}
+#card .vbtns button[aria-pressed=true]{background:var(--on);color:var(--onink)}
+#card .vbtns.lv{margin-top:6px}
+#card .cutrow{display:flex;align-items:center;gap:8px;margin-top:8px}
+#card .cutrow>span{font-size:12px;font-weight:600;color:var(--ink2);flex:none;min-width:44px}
+#card .vbtns.cut{margin-top:0;flex:1}
+#card .vbtns.cut button[aria-pressed=true]{background:#e3462f;color:#fff}
+#card .cutsl{display:flex;flex-direction:column;gap:2px;margin-top:6px;font-size:12px;color:var(--ink2)}
+#card .cutsl input{accent-color:#e3462f;height:22px}
+#card.min .cutrow,#card.min .cutsl{display:none}
+.lottag{position:absolute;left:0;top:0;transform:translate(-50%,-50%);font:700 11px/1.15 Inter,sans-serif;color:#1d2b8f;background:rgba(255,255,255,.9);border:1px solid #c7cfee;border-radius:5px;padding:2px 5px;white-space:nowrap;text-align:center;pointer-events:none}
+.lottag small{display:block;font-weight:500;font-size:10px;color:#5b67a8}
+.lottag.main{background:#1f2dff;color:#fff;border-color:#1f2dff}.lottag.main small{color:#dfe3ff}
+.lottag.soft{background:rgba(255,255,255,.78);border:0;color:#3d4670;font-weight:600}
+.sdim{position:absolute;left:0;top:0;transform:translate(-50%,-50%);font:600 11px Inter,sans-serif;color:#2f43d6;white-space:nowrap;pointer-events:none}
+.sectag{position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;border:2px solid #e3462f;background:#fff;color:#e3462f;font:700 11px/20px Inter,sans-serif;text-align:center;padding:0;pointer-events:auto;cursor:pointer}
+.sectag:hover{background:#e3462f;color:#fff}
+#card .vbtns.lv button[aria-pressed=true]{background:var(--blue);color:#fff}
+#card .cmin{position:absolute;right:8px;top:8px}
+#card.min p,#card.min .nx,#card.min .vbtns:not(.lv){display:none}
+#card.min h2{font-size:16px;margin:2px 0 0}
+#hint{position:fixed;left:50%;top:76px;transform:translateX(-50%);padding:7px 14px;font-size:13px;z-index:4;max-width:min(560px,calc(100% - 24px));text-align:center}
+</style>
+<section id="card" class="glass" aria-live="polite"></section>
+<div id="hint" class="glass" hidden></div>
+
+<style>
+#lb{position:fixed;inset:0;z-index:9;background:rgba(8,10,16,.88);display:grid;grid-template-rows:1fr auto;padding:16px;gap:12px}
+#lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;border-radius:8px;min-height:0}
+#lb .bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center;color:#fff}
+#lb .bar b{margin-right:8px}
+#loader{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:var(--bg);transition:opacity .5s}
+#loader.out{opacity:0;pointer-events:none}
+#loader .in{width:min(340px,80vw)}
+#loader h2{font-size:26px;margin:14px 0 4px}
+#loader p{margin:0 0 14px;color:var(--ink2)}
+#loader .pb{height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+#loader .pb i{display:block;height:100%;width:0;background:var(--blue);transition:width .2s}
+#loader small{display:block;margin-top:8px;color:var(--ink2);font-variant-numeric:tabular-nums}
+#mob{display:none}
+</style>
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Render"><img id="lbImg" alt=""><div class="bar"><b id="lbTitle"></b><button class="btn" id="lbMatch" type="button">Match this view</button><button class="btn" id="lbClose" type="button">Close</button></div></div>
+<div id="loader"><div class="in">
+  <svg width="44" height="44" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 7.5 13 3.5l9 4" fill="none" stroke="#1f2dff" stroke-width="2.6" stroke-linejoin="round"/><rect x="5.5" y="9" width="12" height="7" fill="none" stroke="#1f2dff" stroke-width="2.6"/><rect x="5.5" y="16" width="12" height="7" fill="none" stroke="#1f2dff" stroke-width="2.6"/><path d="M19.5 23 22.5 12" stroke="#1f2dff" stroke-width="2.2"/></svg>
+  <h2>Micro House</h2><p id="ldMsg">Loading the house model</p><div class="pb"><i id="ldBar"></i></div><small id="ldTxt">0 MB</small>
+</div></div>
+
+<style>
+@media (max-width:900px){
+  #brand p{display:none}#brand{padding:8px 10px}#brand h1{font-size:15px}
+  #top{flex-wrap:wrap}
+  #left,#right{top:auto;bottom:0;left:0;right:0;width:auto;max-height:58vh;border-radius:16px 16px 0 0;z-index:8}
+  #left.hide,#right.hide{transform:translateY(105%)}
+  #leftOpen{display:none}
+  #tools{top:70px;right:8px;flex-direction:column;padding:4px;gap:2px;max-height:calc(100% - 250px);overflow-y:auto}
+  #tools button{width:38px;height:38px}#tools button span{display:none}#tools hr{display:none}
+  #card,body.lefthid #card{left:8px;right:56px;bottom:8px;width:auto;padding:11px 12px}
+  #card h2{font-size:18px}
+  #hint{top:auto;bottom:190px;font-size:12px}
+  #mob{display:flex;position:fixed;left:8px;bottom:auto;top:70px;z-index:5;gap:6px;flex-direction:column}
+}
+</style>
+<div id="mob"><button class="glass sq" id="mobL" type="button" aria-label="Analysis"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h12M3 9h12M3 14h12"/></svg></button><button class="glass sq" id="mobR" type="button" aria-label="Layers"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 2 2 6l7 4 7-4zM2 10l7 4 7-4"/></svg></button></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

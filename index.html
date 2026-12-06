@@ -154,8 +154,8 @@ html:not(.js) #ld{display:none}@keyframes ldx{to{visibility:hidden}}
         <span class="im" id="vim">
           <span class="vprog" id="vprog" aria-hidden="true"></span>
           <model-viewer id="mv" alt="Interactive 3D model" camera-controls disable-zoom touch-action="pan-y" auto-rotate auto-rotate-delay="0" rotation-per-second="16deg" interaction-prompt="none" shadow-intensity="1.3" shadow-softness="0.8" exposure="0.95" environment-image="neutral" camera-orbit="-14deg 50deg 36m" field-of-view="26deg" ar ar-modes="webxr scene-viewer quick-look"></model-viewer>
-          <iframe id="vfr" title="Interactive 3D viewer of the Optik Seis store" allow="fullscreen" hidden></iframe>
-          <button class="vcov" id="vcov" type="button" hidden><span class="glass">Click to explore the store</span></button>
+          <iframe id="vfr" title="Interactive 3D viewer" allow="fullscreen" hidden></iframe>
+          <button class="vcov" id="vcov" type="button" hidden><span class="glass" id="vcovT">Click to explore</span></button>
           <a class="vopen glass" id="vopen" href="optik-seis-3d/" target="_blank" rel="noopener" hidden>Open full viewer ↗</a>
           <div class="soon" id="soon" hidden><img id="soonImg" alt=""><p class="glass"><b>3D model coming soon</b><span id="soonT"></span></p></div>
           <span class="vhint glass" id="vhint">Drag to orbit</span>
@@ -300,13 +300,13 @@ const P=[
  {id:'yfhouse',t:'YF House',k:'Residential redesign',c:['architecture','visualization'],m:'Studio II, semester 3',img:['yfhouse-redesign.jpg','yfhouse-postpro.jpg'],
   b:'Redesign of an existing house in the Graha Padma residential complex. Two adjacent plots are merged into a larger residence that meets the occupants’ growing spatial needs, with functional upgrades and better spatial quality. The render was finished with a dedicated post-production pass.',
   s:[['Site','Jl. Anggrek VIII, Graha Padma, Semarang'],['Floor area','118 m²'],['Type','Residential'],['Course','Studio II, semester 3']]},
- {id:'micro',t:'Micro House with RUSPIN',k:'Micro housing',c:['architecture'],m:'Real Estate, semester 5',img:['microhouse.jpg'],
+ {id:'micro',t:'Micro House with RUSPIN',k:'Micro housing',c:['architecture'],m:'Real Estate, semester 5',img:['microhouse.jpg'],web3d:'micro-house-3d/',cov:'Click to explore the house',
   b:'A small-scale micro housing unit built on the RUSPIN prefabricated material system and its standard modular dimensions. The two-storey house is arranged for natural light and cross-ventilation, keeping a compact plan comfortable while allowing fast, efficient construction.',
   s:[['Site','Brebes Regency, Central Java'],['Floor area','28 m²'],['Type','Residential'],['Course','Real Estate, semester 5']]},
  {id:'japandi',t:'Tea Time Living',k:'Japandi kitchen and living',c:['interior','visualization'],m:'Interior Design, semester 4',img:['japandi.jpg'],
   b:'A warm-minimalist lounge inspired by Japandi: natural wood tones, soft light and clean lines. Lounge, dining and a kitchen bar share one open plan, with slatted wood, built-in shelving with ambient light and natural textures. Developed in two weeks in SketchUp and D5 Render, with a physical material moodboard.',
   s:[['Floor area','57 m²'],['Type','Interior'],['Tools','SketchUp, D5 Render'],['Course','Interior Design, semester 4']]},
- {id:'optik',t:'Optik Seis Retail & Outlet',k:'Retail interior',c:['interior','visualization'],m:'Interior Design, semester 4',img:['optik.jpg'],web3d:'optik-seis-3d/',
+ {id:'optik',t:'Optik Seis Retail & Outlet',k:'Retail interior',c:['interior','visualization'],m:'Interior Design, semester 4',img:['optik.jpg'],web3d:'optik-seis-3d/',cov:'Click to explore the store',
   b:'Interiors for an optical brand in two formats. The retail store carries a futuristic, industrial language; the outlet adapts it into a compact, efficient format with clear circulation, product-focused displays and selective art installations for high traffic.',
   s:[['Sites','Java Supermall and Jl. Gajahmada No. 34, Semarang'],['Floor area','75 m² (outlet)'],['Type','Retail and outlet store'],['Course','Interior Design, semester 4']]},
  {id:'winggarsa',t:'Winggarsa — Wisma Lingga Karsa',k:'Residential care for the elderly',c:['architecture','competition'],m:'WEX UGM 2025, team entry',img:['winggarsa.jpg'],
@@ -405,7 +405,7 @@ function v3list(){$('vlist').innerHTML=V3.map(p=>`<li><button type="button" data
 function v3show(id){const p=V3.find(x=>x.id===id);if(!p)return;v3cur=id;v3list();const mv=$('mv'),fg=$('vf').querySelector('.fg');
  $('vlab').innerHTML=`<i aria-hidden="true"></i>${esc(p.t)}`;folderShape(fg);
  const fr=$('vfr'),web=!!p.web3d;$('vf').classList.toggle('web',web);fr.hidden=!web;$('vopen').hidden=!web;$('vcov').hidden=!web;
- if(web){mv.hidden=true;$('soon').hidden=true;$('vf').classList.remove('nomodel');$('vopen').href=p.web3d;if(mvReady&&fr.getAttribute('src')!==p.web3d)fr.src=p.web3d;return}
+ if(web){mv.hidden=true;$('soon').hidden=true;$('vf').classList.remove('nomodel');$('vopen').href=p.web3d;fr.title=`Interactive 3D viewer of ${p.t}`;$('vcovT').textContent=p.cov||'Click to explore';if(mvReady&&fr.getAttribute('src')!==p.web3d)fr.src=p.web3d;return}
  if(fr.getAttribute('src'))fr.removeAttribute('src');
  $('vf').classList.toggle('nomodel',!p.m3d);if(p.m3d){$('soon').hidden=true;mv.hidden=false;mv.cameraOrbit=camFor(p);mv.fieldOfView='26deg';mv.alt=`Interactive 3D model of ${p.t}`;if(mvReady&&mv.getAttribute('src')!==p.m3d){$('vprog').hidden=false;$('vprog').style.transform='scaleX(0)';mv.src=p.m3d}else if(!mvReady)mv.dataset.src=p.m3d}
  else{mv.hidden=true;$('soon').hidden=false;$('soonImg').src=`img/${p.img[0]}`;$('soonT').textContent=p.t}}
